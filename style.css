@@ -7,6 +7,11 @@ body{
 
 }
 
+.card:hover {
+    background: #86847e;
+    border-color: #b89c52; /* Ваш фирменный золотой акцент при наведении */
+}
+
 .container{
     width:100%;
     padding:0;
@@ -173,7 +178,7 @@ h2{
 
     position:relative;
 
-    background:rgb(218, 213, 202);
+    background:rgb(201, 191, 182);
 
     border-radius:8px;
 
@@ -2215,7 +2220,7 @@ body:not(.light-theme) .instagram-link{
 
 body.light-theme{
 
-    background:#f3efe7;
+    background:#eeddba;
 
     color:#2a2723;
 
@@ -2283,7 +2288,7 @@ body.light-theme .subcategory-btn.active{
 
 body.light-theme .product-card{
 
-    background:#fffdf9;
+    background:rgb(201, 191, 182);
 
     color:#2a2723;
 
