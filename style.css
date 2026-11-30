@@ -38,7 +38,7 @@ h2{
 
     letter-spacing:2px;
 
-    color:#145802;
+    color:#362017;
 
     margin-bottom:25px;
 
@@ -1524,20 +1524,15 @@ body.search-mode #search-screen {
 
 }
 
-.links-hub-title{
-
-    font-family:'Cormorant Garamond', serif;
-
-    font-size:18px;
-
-    font-weight:600;
-
-    letter-spacing:3px;
-
-    color:#c9a25b;
-
-    margin-bottom:22px;
-
+.links-hub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;           /* Чуть крупнее (было 18px), чтобы не терялся в Telegram */
+    font-weight: 700;          /* Максимальная чёткость линий (было 600) */
+    letter-spacing: 3.5px;     /* Чуть шире воздух между буквами под заглавный регистр */
+    text-transform: uppercase; /* Делает заголовок визуально плотнее и благороднее */
+    line-height: 1.3;          /* Защита от слипания строк, если заголовок перенесётся */
+    color: #4C5409;
+    margin-bottom: 22px;
 }
 
 .social-links{
@@ -1624,16 +1619,15 @@ body:not(.light-theme) .instagram-link{
 
 }
 
-.links-pages a{
-
-    text-decoration:none;
-
-    color:#6d5b42;
-
-    font-size:15px;
-
-    transition:.25s;
-
+.links-pages a {
+    font-family: 'Cormorant Garamond', serif;
+    text-decoration: none;
+    color: #7c603c;
+    font-size: 16px;      /* Компенсируем миниатюрность шрифта (визуально как 15px в Arial) */
+    font-weight: 600;     /* Делаем линии чуть плотнее для комфортного чтения */
+    letter-spacing: 0.5px;/* Лёгкий воздух, чтобы тонкие засечки не слипались */
+    white-space: nowrap;
+    transition: .25s;
 }
 
 .links-pages a:hover{
@@ -2220,7 +2214,7 @@ body:not(.light-theme) .instagram-link{
 
 body.light-theme{
 
-    background:#eeddba;
+    background:#f2ede0;
 
     color:#2a2723;
 
