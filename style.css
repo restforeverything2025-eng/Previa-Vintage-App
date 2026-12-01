@@ -7,11 +7,6 @@ body{
 
 }
 
-.card:hover {
-    background: #86847e;
-    border-color: #b89c52; /* Ваш фирменный золотой акцент при наведении */
-}
-
 .container{
     width:100%;
     padding:0;
@@ -386,7 +381,7 @@ h2{
 .card:hover{
 
     transform:translateY(-3px);
-
+    border-color: #b89c52;
     box-shadow:0 10px 25px rgba(0,0,0,0.12);
 
 }
