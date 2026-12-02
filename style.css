@@ -173,7 +173,7 @@ h2{
 
     position:relative;
 
-    background:rgb(201, 191, 182);
+    background:rgb(241, 235, 229);
 
     border-radius:8px;
 
@@ -861,7 +861,7 @@ button:hover{
 
     color:#c9a25b;
 
-    font-size:18px;
+    font-size:22px;
 
     font-weight:600;
 
@@ -887,6 +887,13 @@ button:hover{
 
     margin:0 14px;
 
+}
+@media (max-width: 480px) {
+    .home-section-title::before,
+    .home-section-title::after {
+        width: 32px;
+        margin: 0 10px;
+    }
 }
 .product-gallery{
 
@@ -1721,7 +1728,9 @@ body:not(.light-theme) .instagram-link{
 
 .related-products .home-section-title{
 
-    font-size:11px;
+    font-size:15px;
+
+    font-weight:150;
 
     letter-spacing:2px;
 
