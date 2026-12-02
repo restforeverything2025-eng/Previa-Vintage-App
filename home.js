@@ -26,7 +26,7 @@ function showHomeNewProducts() {
 
   const container = document.getElementById("home-new-products");
 
-  const latestProducts = [...products].slice(-6).reverse();
+  const latestProducts = [...products].slice(-12).reverse();
 
   let html = `
         <h2 class="home-section-title">
