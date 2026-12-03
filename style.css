@@ -173,7 +173,7 @@ h2{
 
     position:relative;
 
-    background:rgb(241, 235, 229);
+    background:rgb(245, 238, 226);
 
     border-radius:8px;
 
@@ -646,7 +646,7 @@ button:hover{
 
     letter-spacing:1.5px;
 
-    color:#f5ebdd;
+    color:#B6B845;
 
 }
 .product-price{
@@ -796,7 +796,7 @@ button:hover{
 
     border:2px solid #c9a25b;
 
-    color:#c7aa6a;
+    color:#B6B845;
 
     font-family:'Cormorant Garamond', serif;
 
@@ -2218,7 +2218,7 @@ body:not(.light-theme) .instagram-link{
 
 body.light-theme{
 
-    background:#f2ede0;
+    background:#fff2d6;
 
     color:#2a2723;
 
@@ -2286,7 +2286,7 @@ body.light-theme .subcategory-btn.active{
 
 body.light-theme .product-card{
 
-    background:rgb(201, 191, 182);
+    background:rgb(245, 238, 226);
 
     color:#2a2723;
 
@@ -3049,7 +3049,7 @@ body.order-modal-open {
     border: 1px solid #b89c52;
     border-radius: 9px;
     background: #242321;
-    color: #d8b86a;
+    color: #B6B845;
     display: flex;
     align-items: center;
     justify-content: center;
