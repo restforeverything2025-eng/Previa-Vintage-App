@@ -2,7 +2,7 @@ body{
 
     margin:0;
     padding:0;
-    background:#242321;
+    background:#090909;
     font-family:Arial, sans-serif;
 
 }
@@ -120,7 +120,7 @@ h2{
 
     background:linear-gradient(
     145deg,
-    #7a0000,
+    #4D0C16,
     #630000
 );
 
@@ -2308,7 +2308,7 @@ body.light-theme .categories .card{
 
     background:linear-gradient(
         145deg,
-        #7a0000,
+        #4D0C16,
         #630000
     );
 
