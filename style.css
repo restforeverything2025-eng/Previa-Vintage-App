@@ -1229,30 +1229,23 @@ img{
 
 }
 
-.lightbox-image{
+.lightbox-image {
+    max-width: 96vw;
+    max-height: 96vh;
+    object-fit: contain;
+    opacity: 1;
+    border-radius: 10px;
+    box-shadow: 0 0 35px rgba(0, 0, 0, .45);
+    cursor: zoom-in; /* Курсор лупы с плюсом */
+    touch-action: none; /* Отключает дергание экрана в Telegram при движении пальцем */
+    transition: opacity .22s ease, transform .22s ease;
+    animation: zoomIn .18s ease;
+}
 
-    max-width:96vw;
-
-    max-height:96vh;
-
-    object-fit:contain;
-
-    opacity:1;
-
-    transition:
-    opacity .22s ease,
-    transform .22s ease;
-
-    border-radius:10px;
-
-    box-shadow:0 0 35px rgba(0,0,0,.45);
-
-    cursor:grab;
-
-    transition:.2s;
-
-    animation:zoomIn .18s ease;
-
+.lightbox-image.zoomed {
+    transform: scale(2.5); /* Увеличение в 2.5 раза */
+    cursor: zoom-out; /* Курсор лупы с минусом */
+    transition: transform .15s ease-out;
 }
 
 .close-lightbox{

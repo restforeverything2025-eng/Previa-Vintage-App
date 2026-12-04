@@ -209,37 +209,18 @@
     ←
 </button>
 
-<div
-    id="lightbox"
-    class="lightbox"
-    onclick="closeLightbox()">
-
-    <span
-    id="lightboxClose"
-    class="close-lightbox"
-    onclick="event.stopPropagation(); closeLightbox()">
-    </span>
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span id="lightboxClose" class="close-lightbox" onclick="event.stopPropagation(); closeLightbox()"></span>
 
     <img
         id="lightbox-image"
         class="lightbox-image"
         src=""
         alt=""
-        onclick="event.stopPropagation()"
     >
 
-    <button
-    id="lightboxPrev"
-    class="lightbox-prev"
-    onclick="event.stopPropagation(); previousImage()">
-</button>
-
-<button
-    id="lightboxNext"
-    class="lightbox-next"
-    onclick="event.stopPropagation(); nextImage()">
-</button>
-
+    <button id="lightboxPrev" class="lightbox-prev" onclick="event.stopPropagation(); previousImage()"></button>
+    <button id="lightboxNext" class="lightbox-next" onclick="event.stopPropagation(); nextImage()"></button>
 </div>
 
 <div id="toast"></div>
