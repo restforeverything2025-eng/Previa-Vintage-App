@@ -33,7 +33,7 @@ h2{
 
     letter-spacing:2px;
 
-    color:#362017;
+    color:#B6B845;
 
     margin-bottom:25px;
 
@@ -160,6 +160,24 @@ h2{
 
     pointer-events:none;
 
+}
+
+@media (max-width: 480px) {
+    .categories .card {
+        min-width: 96px;    /* Чуть свободнее, чем 92px */
+        width: 96px;
+        height: 96px;
+        padding: 10px;
+    }
+
+    /* Уменьшаем шрифт и разрядку для любого текста внутри круга */
+    .categories .card,
+    .categories .card * {
+        font-size: 16px !important;      /* Оптимально для заглавных букв в круге 96px */
+        letter-spacing: 1px !important;  /* Сжимаем расстояние между буквами, чтобы слова не вылезали */
+        line-height: 1.2 !important;
+        max-width: 100%;
+    }
 }
 
 .catalog-image-wrapper{
@@ -640,7 +658,7 @@ button:hover{
 
     font-family:'Cormorant Garamond', serif;
 
-    font-size:20px;
+    font-size:17px;
 
     font-weight:600;
 
