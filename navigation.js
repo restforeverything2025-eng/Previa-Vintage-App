@@ -74,6 +74,23 @@ function captureCurrentScreen() {
             : 0;
     }
 
+    if (snapshot.type === "search" && window.Search) {
+        snapshot.search = Search.captureSnapshot();
+        const cards = Array.from(
+            document.querySelectorAll("#search-results .search-product[data-product-id]")
+        );
+        const firstVisible = cards.find(card => {
+            const rect = card.getBoundingClientRect();
+            return rect.bottom > 0 && rect.top < window.innerHeight;
+        });
+        snapshot.scroll.anchorProductId = firstVisible
+            ? firstVisible.dataset.productId
+            : null;
+        snapshot.scroll.anchorOffset = firstVisible
+            ? firstVisible.getBoundingClientRect().top
+            : 0;
+    }
+
     return snapshot;
 }
 
@@ -91,18 +108,22 @@ function restoreScreenScroll(screen) {
 
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-            if (screen.type === "favorites" && scroll.anchorProductId) {
+            if ((screen.type === "favorites" || screen.type === "search") && scroll.anchorProductId) {
                 const buttons = Array.from(
-                    document.querySelectorAll(
-                        "#content [data-favorite-product]"
-                    )
+                    document.querySelectorAll(screen.type === "favorites"
+                        ? "#content [data-favorite-product]"
+                        : "#search-results .search-product[data-product-id]")
                 );
                 const anchor = buttons.find(button =>
-                    button.dataset.favoriteProduct === scroll.anchorProductId
+                    (screen.type === "favorites"
+                        ? button.dataset.favoriteProduct
+                        : button.dataset.productId) === scroll.anchorProductId
                 );
 
                 if (anchor) {
-                    const card = anchor.closest(".card");
+                    const card = screen.type === "favorites"
+                        ? anchor.closest(".card")
+                        : anchor;
                     if (card) {
                         const top = card.getBoundingClientRect().top;
                         window.scrollTo(
@@ -162,6 +183,8 @@ function renderScreenSnapshot(screen) {
             restore: true,
             screen
         });
+    } else if (screen.type === "search") {
+        Search.restoreSnapshot(screen.search || {});
     } else {
         goHome();
         return;
@@ -205,9 +228,8 @@ function updateNavigation() {
 
 function handleBackButton() {
     if (currentView === "search") {
-        Search.clearSearch();
         Search.exitSearchMode();
-        goHome();
+        if (!restorePreviousScreen()) goHome();
         return;
     }
 

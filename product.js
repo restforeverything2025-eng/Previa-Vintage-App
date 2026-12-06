@@ -225,7 +225,7 @@ function showProduct(productId, source = null, navigationOptions = {}) {
         currentScreen = cloneScreen(navigationOptions.screen || productScreen);
         currentView = "product";
         syncUrlForScreen(currentScreen);
-    } else if (source === "search" || source === "direct" || source === null) {
+    } else if (source === "direct" || source === null) {
         backStack = [];
         replaceCurrentScreen(productScreen);
     } else if (
@@ -240,8 +240,7 @@ function showProduct(productId, source = null, navigationOptions = {}) {
     currentView = "product";
 
     if (source === "search") {
-        Search.exitSearchMode();
-        document.getElementById("searchInput").value = "";
+        Search.suspendSearchMode();
     }
 
     document.getElementById("home-new-products").innerHTML = "";

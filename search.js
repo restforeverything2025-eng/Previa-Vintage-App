@@ -87,6 +87,11 @@ resetSearchView() {
 
 clearSearch() {
 
+    if (this.searchTimer) {
+        clearTimeout(this.searchTimer);
+        this.searchTimer = null;
+    }
+
     const input = document.getElementById("searchInput");
 
     const results = document.getElementById("search-results");
@@ -102,6 +107,8 @@ clearSearch() {
     if (clearButton) {
     clearButton.hidden = true;
    }
+
+    this.query = "";
 
     if (results) {
         results.innerHTML = "";
@@ -123,6 +130,7 @@ renderProductCard(product) {
 
         <div
             class="search-product"
+            data-product-id="${product.id}"
             onclick="showProduct('${product.id}', 'search')"
         >
 
@@ -159,6 +167,8 @@ handleInput(value) {
 
     value = value.trim().toLowerCase();
 
+    this.query = value;
+
     if (this.searchTimer) {
         clearTimeout(this.searchTimer);
     }
@@ -173,6 +183,8 @@ handleInput(value) {
 
     this.resetSearchView();
 
+    this.searchTimer = null;
+
     return;
 
 }
@@ -180,6 +192,8 @@ handleInput(value) {
     if (value.length < 3) {
 
     this.resetSearchView();
+
+    this.searchTimer = null;
 
     this.setMessage("Введіть мінімум 3 символи...");
 
@@ -192,6 +206,8 @@ handleInput(value) {
         const results = this.performSearch(value);
 
         this.renderResults(results);
+
+        this.searchTimer = null;
 
     }, SEARCH_DELAY);
 
@@ -292,15 +308,24 @@ removeDuplicates(results) {
 
 enterSearchMode() {
 
+    if (currentScreen.type === "search") {
+        document.body.classList.remove("search-suspended");
+        document.body.classList.add("search-mode");
+        return;
+    }
+
+    const parent = cloneScreen(currentScreen);
+    this.query = "";
     this.state = "SEARCH";
-
-    setNavigationSource(currentView);
-
-    currentView = "search";
-
-    document.body.classList.add("search-mode");
-
     this.resetSearchView();
+    navigateTo({
+        type: "search",
+        params: { parentType: parent.type },
+        scroll: {},
+        search: { query: "", state: "SEARCH" }
+    });
+    document.body.classList.remove("search-suspended");
+    document.body.classList.add("search-mode");
 
     const clearButton = document.getElementById("search-clear");
 
@@ -314,13 +339,60 @@ enterSearchMode() {
 
 exitSearchMode() {
 
-        this.state = "HOME";
-
-        document.body.classList.remove("search-mode");
-
-        console.log("Home Mode");
-
+    if (this.searchTimer) {
+        clearTimeout(this.searchTimer);
+        this.searchTimer = null;
     }
+    this.query = "";
+    this.state = "HOME";
+    const input = document.getElementById("searchInput");
+    if (input) input.value = "";
+    const clearButton = document.getElementById("search-clear");
+    if (clearButton) clearButton.hidden = true;
+    this.resetSearchView();
+    document.body.classList.remove("search-mode", "search-suspended");
+
+}
+
+suspendSearchMode() {
+    document.body.classList.remove("search-mode");
+    document.body.classList.add("search-suspended");
+}
+
+captureSnapshot() {
+    const input = document.getElementById("searchInput");
+    return {
+        query: input ? input.value : (this.query || ""),
+        state: this.state
+    };
+}
+
+restoreSnapshot(snapshot = {}) {
+    const query = String(snapshot.query || "");
+    const input = document.getElementById("searchInput");
+    if (input) input.value = query;
+    this.query = query.trim().toLowerCase();
+    this.state = "SEARCH";
+
+    const clearButton = document.getElementById("search-clear");
+    if (clearButton) clearButton.hidden = this.query.length === 0;
+    const suggestions = document.getElementById("search-suggestions");
+    if (suggestions) suggestions.innerHTML = "";
+
+    if (this.query.length >= 3) {
+        this.renderResults(this.performSearch(this.query));
+        this.setMessage("");
+    } else {
+        const results = document.getElementById("search-results");
+        if (results) results.innerHTML = "";
+        this.setMessage(this.query.length
+            ? "Введіть мінімум 3 символи..."
+            : "Почніть вводити назву, бренд або SKU.");
+    }
+
+    document.body.classList.remove("search-suspended");
+    document.body.classList.add("search-mode");
+}
 
 }
 
