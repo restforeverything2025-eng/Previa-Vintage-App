@@ -252,6 +252,33 @@ function handleBackButton() {
         return true;
     }
 
+    const lightbox = document.getElementById("lightbox");
+    if (lightbox && getComputedStyle(lightbox).display !== "none") {
+        closeLightbox();
+        return true;
+    }
+
+    if (typeof Sorting !== "undefined" && Sorting.isOpen()) {
+        Sorting.cancelSelection();
+        return true;
+    }
+
+    const dismissibleSurfaces = [
+        ["about-modal", "closeAbout"],
+        ["delivery-modal", "closeDelivery"],
+        ["search-service-modal", "closeSearchService"],
+        ["immerse-modal", "closeImmerse"],
+    ];
+
+    for (const [id, closeFunctionName] of dismissibleSurfaces) {
+        const surface = document.getElementById(id);
+        if (!surface || surface.classList.contains("hidden")) continue;
+
+        const closeFunction = window[closeFunctionName];
+        if (typeof closeFunction === "function") closeFunction();
+        return true;
+    }
+
     if (currentView === "search") {
         Search.exitSearchMode();
         if (!restorePreviousScreen()) goHome();
