@@ -1,118 +1,226 @@
 /* =========================================
-   Navigation
+   Internal Navigation
 ========================================= */
 
 let currentView = "home";
+// Kept for the current Search module until its dedicated navigation stage.
 let navigationSource = "home";
+let currentScreen = {
+    type: "home",
+    params: {},
+    scroll: {}
+};
+let backStack = [];
 
 function setNavigationSource(source) {
-
     navigationSource = source;
-
 }
 
 function getNavigationSource() {
-
     return navigationSource;
-
 }
 
-/* =========================================
-   URL State
-========================================= */
+function cloneScreen(screen) {
+    return JSON.parse(JSON.stringify(screen));
+}
 
-function clearProductUrl() {
+function syncUrlForScreen(screen) {
+    const productId =
+        screen && screen.type === "product" && screen.params
+            ? screen.params.productId
+            : null;
 
-    history.replaceState(
+    const url = productId
+        ? `${window.location.pathname}?product=${encodeURIComponent(productId)}`
+        : window.location.pathname;
 
-        null,
+    history.replaceState(null, "", url);
+}
 
-        "",
+function applyCurrentScreen(screen) {
+    currentScreen = cloneScreen(screen);
+    currentView = currentScreen.type;
+    syncUrlForScreen(currentScreen);
+}
 
-        window.location.pathname
+function captureCurrentScreen() {
+    const snapshot = cloneScreen(currentScreen);
+    snapshot.scroll = {
+        ...(snapshot.scroll || {}),
+        windowY: window.scrollY || 0
+    };
 
-    );
+    if (snapshot.type === "category") {
+        const menu = document.querySelector(".subcategory-menu");
+        snapshot.scroll.subcategoryX = menu ? menu.scrollLeft : 0;
+    }
 
+    if (snapshot.type === "favorites") {
+        const cards = Array.from(
+            document.querySelectorAll("#content .products-grid > .card")
+        );
+        const firstVisible = cards.find(card => {
+            const rect = card.getBoundingClientRect();
+            return rect.bottom > 0 && rect.top < window.innerHeight;
+        });
+        const favoriteButton = firstVisible &&
+            firstVisible.querySelector("[data-favorite-product]");
+
+        snapshot.scroll.anchorProductId = favoriteButton
+            ? favoriteButton.dataset.favoriteProduct
+            : null;
+        snapshot.scroll.anchorOffset = firstVisible
+            ? firstVisible.getBoundingClientRect().top
+            : 0;
+    }
+
+    return snapshot;
+}
+
+function navigateTo(screen) {
+    backStack.push(captureCurrentScreen());
+    applyCurrentScreen(screen);
+}
+
+function replaceCurrentScreen(screen) {
+    applyCurrentScreen(screen);
+}
+
+function restoreScreenScroll(screen) {
+    const scroll = screen && screen.scroll ? screen.scroll : {};
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            if (screen.type === "favorites" && scroll.anchorProductId) {
+                const buttons = Array.from(
+                    document.querySelectorAll(
+                        "#content [data-favorite-product]"
+                    )
+                );
+                const anchor = buttons.find(button =>
+                    button.dataset.favoriteProduct === scroll.anchorProductId
+                );
+
+                if (anchor) {
+                    const card = anchor.closest(".card");
+                    if (card) {
+                        const top = card.getBoundingClientRect().top;
+                        window.scrollTo(
+                            0,
+                            Math.max(0, window.scrollY + top - scroll.anchorOffset)
+                        );
+                    }
+                } else {
+                    window.scrollTo(0, scroll.windowY || 0);
+                }
+            } else {
+                window.scrollTo(0, scroll.windowY || 0);
+            }
+
+            if (screen.type === "category") {
+                const menu = document.querySelector(".subcategory-menu");
+                if (menu) menu.scrollLeft = scroll.subcategoryX || 0;
+            }
+        });
+    });
+}
+
+function renderScreenSnapshot(screen) {
+    if (screen.type === "home") {
+        goHome({ restore: true, screen });
+        restoreScreenScroll(screen);
+        return;
+    }
+
+    if (screen.type === "category") {
+        const categoryRenderers = {
+            jewelry: showJewelry,
+            watches: showWatches,
+            bags: showBags,
+            glasses: showGlasses,
+            apparel: showApparel,
+            decor: showDecor,
+            sale: showSale,
+            new: showNewProducts
+        };
+        const renderer = categoryRenderers[screen.params.category];
+
+        if (!renderer) {
+            goHome();
+            return;
+        }
+
+        if (screen.params.category === "sale" || screen.params.category === "new") {
+            renderer("restore");
+        } else {
+            renderer(screen.params.brand || "ALL", "restore");
+        }
+    } else if (screen.type === "favorites") {
+        showFavorites(true, "restore");
+    } else if (screen.type === "product") {
+        showProduct(screen.params.productId, "restore", {
+            restore: true,
+            screen
+        });
+    } else {
+        goHome();
+        return;
+    }
+
+    restoreScreenScroll(screen);
+}
+
+function restorePreviousScreen() {
+    if (backStack.length === 0) return false;
+
+    const previous = backStack.pop();
+    applyCurrentScreen(previous);
+    renderScreenSnapshot(previous);
+    return true;
+}
+
+function resetNavigationToHome() {
+    backStack = [];
+    applyCurrentScreen({ type: "home", params: {}, scroll: {} });
+}
+
+function beginListScreen(screen, mode = "auto") {
+    if (mode === "restore") return;
+
+    if (mode === "navigate") {
+        navigateTo(screen);
+    } else if (mode === "replace" || currentScreen.type !== "home") {
+        replaceCurrentScreen(screen);
+    } else {
+        navigateTo(screen);
+    }
 }
 
 function updateNavigation() {
-
     const backButton = document.getElementById("backBtn");
-
     if (!backButton) return;
 
-    if (currentView === "home") {
-
-        backButton.style.display = "none";
-
-    } else {
-
-        backButton.style.display = "flex";
-
-    }
-
+    backButton.style.display = currentView === "home" ? "none" : "flex";
 }
 
 function handleBackButton() {
-
     if (currentView === "search") {
-
-    Search.clearSearch();
-
-    Search.exitSearchMode();
-
-    goHome();
-
-    return;
-
-}
+        Search.clearSearch();
+        Search.exitSearchMode();
+        goHome();
+        return;
+    }
 
     goBack();
-
 }
 
 function goBack() {
-
     if (currentView === "product") {
-
-        switch (getNavigationSource()) {
-
-            case "search":
-                goHome();
-                return;
-
-            case "category":
-                clearProductUrl();
-                currentCategory();
-                return;
-
-            case "favorites":
-                clearProductUrl();
-                currentCategory();
-                return;
-
-            default:
-                clearProductUrl();
-                currentCategory();
-                return;
-
-        }
-
+        if (!restorePreviousScreen()) goHome();
+        return;
     }
 
-    if (currentView === "category") {
-
-    goHome();
-
-    return;
-
-}
-
-    if (currentView === "favorites") {
-
-    goHome();
-    return;
-
-}
-
+    if (currentView === "category" || currentView === "favorites") {
+        goHome();
+    }
 }

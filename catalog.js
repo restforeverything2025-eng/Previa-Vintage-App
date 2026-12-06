@@ -90,14 +90,15 @@ function isNewProduct(product) {
 
 }
 
-function showJewelry(brand = "ALL") {
+function showJewelry(brand = "ALL", navigationMode = "auto") {
+    beginListScreen({ type: "category", params: { category: "jewelry", brand } }, navigationMode);
     currentView = "category";
     currentCategory = () => showJewelry(brand);
     document.getElementById(
         "home-new-products"
     ).innerHTML = "";
 
-    scrollToCatalog();
+    if (navigationMode !== "restore") scrollToCatalog();
 
     document.getElementById("search-container").style.display = "block";
     document.getElementById("categories").style.display = "none";
@@ -176,13 +177,14 @@ const brands = [...new Set(
     
 }
 
-function showWatches(brand = "ALL") {
+function showWatches(brand = "ALL", navigationMode = "auto") {
+    beginListScreen({ type: "category", params: { category: "watches", brand } }, navigationMode);
     currentView = "category";
     currentCategory = () => showWatches(brand);
     document.getElementById(
     "home-new-products"
 ).innerHTML = "";
-    scrollToCatalog();
+    if (navigationMode !== "restore") scrollToCatalog();
     document.getElementById("search-container").style.display = "block";
     document.getElementById("categories").style.display = "none";
     const content = document.getElementById("content");
@@ -260,8 +262,9 @@ const brands = [...new Set(
     restoreSubcategoryScroll("watches");
 }
 
-function showBags(brand = "ALL") {
+function showBags(brand = "ALL", navigationMode = "auto") {
 
+    beginListScreen({ type: "category", params: { category: "bags", brand } }, navigationMode);
     currentView = "category";
 
     currentCategory = () => showBags(brand);
@@ -270,7 +273,7 @@ function showBags(brand = "ALL") {
         "home-new-products"
     ).innerHTML = "";
 
-    scrollToCatalog();
+    if (navigationMode !== "restore") scrollToCatalog();
 
     document.getElementById("search-container").style.display = "block";
     document.getElementById("categories").style.display = "none";
@@ -349,8 +352,9 @@ function showBags(brand = "ALL") {
 
 }
 
-function showGlasses(brand = "ALL") {
+function showGlasses(brand = "ALL", navigationMode = "auto") {
 
+    beginListScreen({ type: "category", params: { category: "glasses", brand } }, navigationMode);
     currentView = "category";
 
     currentCategory = () => showGlasses(brand);
@@ -359,7 +363,7 @@ function showGlasses(brand = "ALL") {
         "home-new-products"
     ).innerHTML = "";
 
-    scrollToCatalog();
+    if (navigationMode !== "restore") scrollToCatalog();
 
     document.getElementById("search-container").style.display = "block";
     document.getElementById("categories").style.display = "none";
@@ -438,8 +442,9 @@ function showGlasses(brand = "ALL") {
 
 }
 
-function showApparel(brand = "ALL") {
+function showApparel(brand = "ALL", navigationMode = "auto") {
 
+    beginListScreen({ type: "category", params: { category: "apparel", brand } }, navigationMode);
     currentView = "category";
 
     currentCategory = () => showApparel(brand);
@@ -448,7 +453,7 @@ function showApparel(brand = "ALL") {
         "home-new-products"
     ).innerHTML = "";
 
-    scrollToCatalog();
+    if (navigationMode !== "restore") scrollToCatalog();
 
     document.getElementById("search-container").style.display = "block";
     document.getElementById("categories").style.display = "none";
@@ -527,8 +532,9 @@ function showApparel(brand = "ALL") {
 
 }
 
-function showDecor(brand = "ALL") {
+function showDecor(brand = "ALL", navigationMode = "auto") {
 
+    beginListScreen({ type: "category", params: { category: "decor", brand } }, navigationMode);
     currentView = "category";
 
     currentCategory = () => showDecor(brand);
@@ -537,7 +543,7 @@ function showDecor(brand = "ALL") {
         "home-new-products"
     ).innerHTML = "";
 
-    scrollToCatalog();
+    if (navigationMode !== "restore") scrollToCatalog();
 
     document.getElementById("search-container").style.display = "block";
     document.getElementById("categories").style.display = "none";
@@ -616,8 +622,9 @@ function showDecor(brand = "ALL") {
 
 }
 
-function showSale() {
+function showSale(navigationMode = "auto") {
 
+    beginListScreen({ type: "category", params: { category: "sale" } }, navigationMode);
     currentView = "category";
     currentCategory = showSale;
 
@@ -625,7 +632,7 @@ function showSale() {
         "home-new-products"
     ).innerHTML = "";
 
-    scrollToCatalog();
+    if (navigationMode !== "restore") scrollToCatalog();
 
     document.getElementById("search-container").style.display = "none";
     document.getElementById("categories").style.display = "none";
@@ -658,13 +665,14 @@ function showSale() {
     content.innerHTML = html;
 }
 
-function showNewProducts() {
+function showNewProducts(navigationMode = "auto") {
+    beginListScreen({ type: "category", params: { category: "new" } }, navigationMode);
     currentView = "category";
     currentCategory = showNewProducts;
     document.getElementById(
     "home-new-products"
 ).innerHTML = "";
-    scrollToCatalog();
+    if (navigationMode !== "restore") scrollToCatalog();
     document.getElementById("search-container").style.display = "block";
     document.getElementById("categories").style.display = "none";
     const content = document.getElementById("content");

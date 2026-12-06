@@ -198,7 +198,7 @@ function initializeInitialRoute() {
 
     if (productId) {
 
-        showProduct(productId);
+        showProduct(productId, "direct");
 
     }
 
