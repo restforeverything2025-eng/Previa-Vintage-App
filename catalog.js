@@ -88,17 +88,19 @@ function showJewelry(brand = "ALL", navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const jewelry = products.filter((product) => {
-    if (product.category !== "Прикраси") {
-      return false;
-    }
+  const jewelry = products
+    .filter((product) => {
+      if (product.category !== "Прикраси") {
+        return false;
+      }
 
-    if (brand === "ALL") {
-      return true;
-    }
+      if (brand === "ALL") {
+        return true;
+      }
 
-    return product.brand.trim() === brand.trim();
-  });
+      return product.brand.trim() === brand.trim();
+    })
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
 
   const jewelryBrands = products.filter(
     (product) => product.category === "Прикраси",
@@ -172,17 +174,19 @@ function showWatches(brand = "ALL", navigationMode = "auto") {
   document.getElementById("categories").style.display = "none";
   const content = document.getElementById("content");
 
-  const watches = products.filter((product) => {
-    if (product.category !== "Годинники") {
-      return false;
-    }
+  const watches = products
+    .filter((product) => {
+      if (product.category !== "Годинники") {
+        return false;
+      }
 
-    if (brand === "ALL") {
-      return true;
-    }
+      if (brand === "ALL") {
+        return true;
+      }
 
-    return product.brand.trim() === brand.trim();
-  });
+      return product.brand.trim() === brand.trim();
+    })
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
 
   const brands = [
     ...new Set(
@@ -259,17 +263,19 @@ function showBags(brand = "ALL", navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const bags = products.filter((product) => {
-    if (product.category !== "Сумки") {
-      return false;
-    }
+  const bags = products
+    .filter((product) => {
+      if (product.category !== "Сумки") {
+        return false;
+      }
 
-    if (brand === "ALL") {
-      return true;
-    }
+      if (brand === "ALL") {
+        return true;
+      }
 
-    return product.brand.trim() === brand.trim();
-  });
+      return product.brand.trim() === brand.trim();
+    })
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
 
   const brands = [
     ...new Set(
@@ -344,17 +350,19 @@ function showGlasses(brand = "ALL", navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const glasses = products.filter((product) => {
-    if (product.category !== "Окуляри") {
-      return false;
-    }
+  const glasses = products
+    .filter((product) => {
+      if (product.category !== "Окуляри") {
+        return false;
+      }
 
-    if (brand === "ALL") {
-      return true;
-    }
+      if (brand === "ALL") {
+        return true;
+      }
 
-    return product.brand.trim() === brand.trim();
-  });
+      return product.brand.trim() === brand.trim();
+    })
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
 
   const brands = [
     ...new Set(
@@ -429,17 +437,19 @@ function showApparel(brand = "ALL", navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const apparel = products.filter((product) => {
-    if (product.category !== "Одяг") {
-      return false;
-    }
+  const apparel = products
+    .filter((product) => {
+      if (product.category !== "Одяг") {
+        return false;
+      }
 
-    if (brand === "ALL") {
-      return true;
-    }
+      if (brand === "ALL") {
+        return true;
+      }
 
-    return product.brand.trim() === brand.trim();
-  });
+      return product.brand.trim() === brand.trim();
+    })
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
 
   const brands = [
     ...new Set(
@@ -514,17 +524,19 @@ function showDecor(brand = "ALL", navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const decor = products.filter((product) => {
-    if (product.category !== "Декор") {
-      return false;
-    }
+  const decor = products
+    .filter((product) => {
+      if (product.category !== "Декор") {
+        return false;
+      }
 
-    if (brand === "ALL") {
-      return true;
-    }
+      if (brand === "ALL") {
+        return true;
+      }
 
-    return product.brand.trim() === brand.trim();
-  });
+      return product.brand.trim() === brand.trim();
+    })
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
 
   const brands = [
     ...new Set(
