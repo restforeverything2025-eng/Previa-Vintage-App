@@ -44,6 +44,10 @@ Does NOT:
         button.textContent = value ? "ОБРОБКА..." : "ЗАМОВИТИ";
     }
 
+    window.OrderIntegration = Object.freeze({
+        isSubmitting: () => submitting
+    });
+
     function setError(modal, message) {
         let element = modal.querySelector(".order-submit-message");
         if (!element) {

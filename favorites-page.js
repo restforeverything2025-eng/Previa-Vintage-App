@@ -1,4 +1,8 @@
-function showFavorites(preserveScroll = false) {
+function showFavorites(preserveScroll = false, navigationMode = "auto") {
+    beginListScreen(
+        { type: "favorites", params: {}, scroll: {} },
+        navigationMode === "refresh" ? "replace" : navigationMode
+    );
 
     currentView = "favorites";
 
@@ -106,6 +110,6 @@ function refreshFavoritesViewAfterReady() {
 
     }
 
-    showFavorites(true);
+    showFavorites(true, "refresh");
 
 }

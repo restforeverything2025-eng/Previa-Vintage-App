@@ -128,16 +128,25 @@ function showHomeNewProducts() {
   container.innerHTML = html;
 }
 
-function goHome() {
-  resetSubcategoryScroll();
-
-  clearProductUrl();
-
-  currentView = "home";
+function goHome(options = {}) {
+  if (options.restore) {
+    currentScreen = cloneScreen(options.screen || {
+      type: "home",
+      params: {},
+      scroll: {}
+    });
+    currentView = "home";
+    syncUrlForScreen(currentScreen);
+  } else {
+    resetSubcategoryScroll();
+    resetNavigationToHome();
+  }
 
   currentCategory = null;
 
-  scrollToCatalog();
+  if (!options.restore) {
+    scrollToCatalog();
+  }
 
   document.getElementById("categories").style.display = "";
 

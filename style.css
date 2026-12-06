@@ -1417,6 +1417,10 @@ body.search-mode .container {
     display: none;
 }
 
+body.search-suspended #search-container {
+    display: none;
+}
+
 body.search-mode #main-screen {
     display: none;
 }
