@@ -977,20 +977,14 @@ img{
     -webkit-tap-highlight-color: transparent;
 
 }
-.subcategory-menu{
 
-    display:flex;
-
-    gap:12px;
-
-    overflow-x:auto;
-
-    overflow-y:hidden;
-
-    padding:8px 0 18px;
-
-    scroll-behavior:smooth;
-
+.subcategory-menu {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 0 18px;
+    scroll-behavior: auto; /* Было smooth — теперь лента не будет «перематываться» с начала */
 }
 
 @media (hover: hover) and (pointer: fine){
