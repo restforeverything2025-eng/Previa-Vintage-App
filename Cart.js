@@ -114,6 +114,11 @@ const Cart = (() => {
         document.body.classList.add("cart-open");
     }
 
+    function isOpen() {
+        const modal = document.getElementById("cart-modal");
+        return Boolean(modal && modal.classList.contains("visible"));
+    }
+
     function checkout() {
 
     const items = getItems();
@@ -421,6 +426,7 @@ const Cart = (() => {
         getItems,
         getCount,
         getTotal,
+        isOpen,
         open,
         checkout,
         close,

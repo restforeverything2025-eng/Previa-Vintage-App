@@ -227,14 +227,46 @@ function updateNavigation() {
 }
 
 function handleBackButton() {
+    if (
+        typeof OrderModal !== "undefined" &&
+        OrderModal.handleBack()
+    ) {
+        return true;
+    }
+
+    if (
+        typeof Cart !== "undefined" &&
+        Cart.isOpen()
+    ) {
+        Cart.close();
+        return true;
+    }
+
     if (currentView === "search") {
         Search.exitSearchMode();
         if (!restorePreviousScreen()) goHome();
-        return;
+        return true;
     }
 
     goBack();
+    return false;
 }
+
+document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+
+    const orderOpen =
+        typeof OrderModal !== "undefined" && OrderModal.isOpen();
+    const cartOpen =
+        typeof Cart !== "undefined" && Cart.isOpen();
+
+    if (!orderOpen && !cartOpen) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    handleBackButton();
+}, true);
 
 function goBack() {
     if (currentView === "product") {

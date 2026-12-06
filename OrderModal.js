@@ -356,22 +356,6 @@ const OrderModal = (() => {
         );
 
 
-        document.addEventListener(
-            "keydown",
-            event => {
-
-                if (
-                    event.key === "Escape" &&
-                    !modal.classList.contains("hidden")
-                ) {
-
-                    close();
-
-                }
-
-            }
-        );
-
         modal
             .querySelector(
                 ".order-add-product-btn"
@@ -421,6 +405,8 @@ const OrderModal = (() => {
     .addEventListener(
         "click",
         () => {
+
+            if (isSubmitting()) return;
 
             if (openedFromCart) {
 
@@ -553,9 +539,13 @@ const OrderModal = (() => {
 
     function close() {
 
+        if (isSubmitting()) {
+            return false;
+        }
+
         if (!modal) {
 
-            return;
+            return false;
 
         }
 
@@ -569,6 +559,41 @@ const OrderModal = (() => {
             "order-modal-open"
         );
 
+        return true;
+
+    }
+
+    function isOpen() {
+        return Boolean(modal && !modal.classList.contains("hidden"));
+    }
+
+    function isSubmitting() {
+        return Boolean(
+            window.OrderIntegration &&
+            typeof window.OrderIntegration.isSubmitting === "function" &&
+            window.OrderIntegration.isSubmitting()
+        );
+    }
+
+    function handleBack() {
+        if (!isOpen()) return false;
+
+        if (isSubmitting()) return true;
+
+        if (currentStep === 2) {
+            if (openedFromCart) {
+                if (close() && typeof Cart !== "undefined") {
+                    Cart.open();
+                }
+            } else {
+                goToProductsStep();
+            }
+
+            return true;
+        }
+
+        close();
+        return true;
     }
 
 
@@ -1241,6 +1266,10 @@ function formatProductCode(sku) {
         open,
 
         openCart,
+
+        isOpen,
+
+        handleBack,
 
         close
 
