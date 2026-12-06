@@ -88,7 +88,7 @@ function showJewelry(brand = "ALL", navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const jewelry = products
+  const jewelry = Sorting.apply(products
     .filter((product) => {
       if (product.category !== "Прикраси") {
         return false;
@@ -100,7 +100,7 @@ function showJewelry(brand = "ALL", navigationMode = "auto") {
 
       return product.brand.trim() === brand.trim();
     })
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)));
 
   const jewelryBrands = products.filter(
     (product) => product.category === "Прикраси",
@@ -174,7 +174,7 @@ function showWatches(brand = "ALL", navigationMode = "auto") {
   document.getElementById("categories").style.display = "none";
   const content = document.getElementById("content");
 
-  const watches = products
+  const watches = Sorting.apply(products
     .filter((product) => {
       if (product.category !== "Годинники") {
         return false;
@@ -186,7 +186,7 @@ function showWatches(brand = "ALL", navigationMode = "auto") {
 
       return product.brand.trim() === brand.trim();
     })
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)));
 
   const brands = [
     ...new Set(
@@ -263,7 +263,7 @@ function showBags(brand = "ALL", navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const bags = products
+  const bags = Sorting.apply(products
     .filter((product) => {
       if (product.category !== "Сумки") {
         return false;
@@ -275,7 +275,7 @@ function showBags(brand = "ALL", navigationMode = "auto") {
 
       return product.brand.trim() === brand.trim();
     })
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)));
 
   const brands = [
     ...new Set(
@@ -350,7 +350,7 @@ function showGlasses(brand = "ALL", navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const glasses = products
+  const glasses = Sorting.apply(products
     .filter((product) => {
       if (product.category !== "Окуляри") {
         return false;
@@ -362,7 +362,7 @@ function showGlasses(brand = "ALL", navigationMode = "auto") {
 
       return product.brand.trim() === brand.trim();
     })
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)));
 
   const brands = [
     ...new Set(
@@ -437,7 +437,7 @@ function showApparel(brand = "ALL", navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const apparel = products
+  const apparel = Sorting.apply(products
     .filter((product) => {
       if (product.category !== "Одяг") {
         return false;
@@ -449,7 +449,7 @@ function showApparel(brand = "ALL", navigationMode = "auto") {
 
       return product.brand.trim() === brand.trim();
     })
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)));
 
   const brands = [
     ...new Set(
@@ -524,7 +524,7 @@ function showDecor(brand = "ALL", navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const decor = products
+  const decor = Sorting.apply(products
     .filter((product) => {
       if (product.category !== "Декор") {
         return false;
@@ -536,7 +536,7 @@ function showDecor(brand = "ALL", navigationMode = "auto") {
 
       return product.brand.trim() === brand.trim();
     })
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)));
 
   const brands = [
     ...new Set(
@@ -645,9 +645,9 @@ function showNewProducts(navigationMode = "auto") {
   document.getElementById("categories").style.display = "none";
   const content = document.getElementById("content");
 
-  const newProducts = products
+  const newProducts = Sorting.apply(products
     .filter((product) => isNewProduct(product))
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)));
 
   let html = `
     <div class="top-actions">

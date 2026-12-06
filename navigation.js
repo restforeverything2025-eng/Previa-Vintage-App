@@ -41,6 +41,9 @@ function applyCurrentScreen(screen) {
     currentScreen = cloneScreen(screen);
     currentView = currentScreen.type;
     syncUrlForScreen(currentScreen);
+    if (typeof Sorting !== "undefined") {
+        Sorting.syncButtonVisibility(currentScreen);
+    }
 }
 
 function captureCurrentScreen() {
@@ -149,6 +152,9 @@ function restoreScreenScroll(screen) {
 function renderScreenSnapshot(screen) {
     if (screen.type === "home") {
         goHome({ restore: true, screen });
+        if (typeof Sorting !== "undefined") {
+            Sorting.syncButtonVisibility(currentScreen);
+        }
         restoreScreenScroll(screen);
         return;
     }
@@ -188,6 +194,10 @@ function renderScreenSnapshot(screen) {
     } else {
         goHome();
         return;
+    }
+
+    if (typeof Sorting !== "undefined") {
+        Sorting.syncButtonVisibility(currentScreen);
     }
 
     restoreScreenScroll(screen);

@@ -72,9 +72,9 @@ function showFavorites(preserveScroll = false, navigationMode = "auto") {
 
     }
 
-    const favoriteProducts = products.filter(product =>
+    const favoriteProducts = Sorting.apply(products.filter(product =>
     favoriteIds.includes(product.id)
-);
+));
 
 let html = `
     <h2>Favorites</h2>

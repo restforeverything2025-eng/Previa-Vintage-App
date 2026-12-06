@@ -10,6 +10,16 @@ const Sorting = (() => {
   let draftMode = activeMode;
   let panelOpen = false;
 
+  const SUPPORTED_CATEGORIES = new Set([
+    "watches",
+    "jewelry",
+    "bags",
+    "glasses",
+    "apparel",
+    "decor",
+    "new"
+  ]);
+
   function isValidMode(mode) {
     return MODES.includes(mode);
   }
@@ -130,7 +140,56 @@ const Sorting = (() => {
     activeMode = draftMode;
     persistMode(activeMode);
     closePanel();
+    refreshCurrentList();
     return true;
+  }
+
+  function isSupportedScreen(screen) {
+    if (!screen) return false;
+    if (screen.type === "home" || screen.type === "favorites") return true;
+    return screen.type === "category" &&
+      SUPPORTED_CATEGORIES.has(screen.params?.category);
+  }
+
+  function syncButtonVisibility(screen) {
+    const { trigger } = getElements();
+    if (!trigger) return;
+
+    const visible = isSupportedScreen(screen);
+    trigger.hidden = !visible;
+
+    if (!visible && panelOpen) {
+      closePanel({ restoreFocus: false });
+    }
+  }
+
+  function refreshCurrentList() {
+    if (typeof currentScreen === "undefined" || !isSupportedScreen(currentScreen)) {
+      return false;
+    }
+
+    if (currentScreen.type === "home") {
+      showHomeNewProducts();
+      window.scrollTo(0, 0);
+      return true;
+    }
+
+    const snapshot = typeof captureCurrentScreen === "function"
+      ? captureCurrentScreen()
+      : JSON.parse(JSON.stringify(currentScreen));
+    snapshot.scroll = {
+      ...(snapshot.scroll || {}),
+      windowY: 0,
+      anchorProductId: null,
+      anchorOffset: 0
+    };
+
+    if (typeof renderScreenSnapshot === "function") {
+      renderScreenSnapshot(snapshot);
+      return true;
+    }
+
+    return false;
   }
 
   function valueFor(product, key) {
@@ -243,6 +302,7 @@ const Sorting = (() => {
     isOpen: () => panelOpen,
     openPanel,
     closePanel,
+    syncButtonVisibility,
     cancelSelection,
     setDraftMode,
     applySelection,

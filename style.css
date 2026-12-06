@@ -622,6 +622,10 @@ button:hover{
     transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 
+#catalog-sort-button[hidden]{
+    display:none !important;
+}
+
 #catalog-sort-button:hover,
 #catalog-sort-button:focus-visible{
     background:#6a3037;
