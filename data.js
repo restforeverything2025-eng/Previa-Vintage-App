@@ -1,7 +1,7 @@
 const exchangeRate = {
   "eurToUah": 49.4903,
   "source": "Monobank",
-  "updated": "2026-12-06"
+  "updated": "2026-12-07"
 };
 
 const products = [
@@ -3954,7 +3954,7 @@ const products = [
     "sale": false,
     "salePercent": "",
     "oldPrice": "",
-    "status": "available",
+    "status": "reserved",
     "dateAdded": "2026-12-05",
     "eraFrom": 1980,
     "eraTo": 1990,
