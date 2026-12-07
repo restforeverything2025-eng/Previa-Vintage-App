@@ -217,6 +217,8 @@ function initializeApplication() {
 
     initializeInitialRoute();
 
+    initializeTelegramBackButton();
+
     console.log(
         "PREVIA UI_READY."
     );

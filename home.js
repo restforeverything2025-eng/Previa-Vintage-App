@@ -174,7 +174,11 @@ function showAbout() {
   const modal = document.getElementById("about-modal");
 
   if (modal) {
+    const wasOpen = !modal.classList.contains("hidden");
     modal.classList.remove("hidden");
+    if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+      window.notifyBackSurfaceChanged();
+    }
   }
 }
 
@@ -182,7 +186,11 @@ function closeAbout() {
   const modal = document.getElementById("about-modal");
 
   if (modal) {
+    const wasOpen = !modal.classList.contains("hidden");
     modal.classList.add("hidden");
+    if (wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+      window.notifyBackSurfaceChanged();
+    }
   }
 }
 
@@ -190,7 +198,11 @@ function showDelivery() {
   const modal = document.getElementById("delivery-modal");
 
   if (modal) {
+    const wasOpen = !modal.classList.contains("hidden");
     modal.classList.remove("hidden");
+    if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+      window.notifyBackSurfaceChanged();
+    }
   }
 }
 
@@ -198,7 +210,11 @@ function closeDelivery() {
   const modal = document.getElementById("delivery-modal");
 
   if (modal) {
+    const wasOpen = !modal.classList.contains("hidden");
     modal.classList.add("hidden");
+    if (wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+      window.notifyBackSurfaceChanged();
+    }
   }
 }
 
@@ -206,7 +222,11 @@ function showSearchService() {
   const modal = document.getElementById("search-service-modal");
 
   if (modal) {
+    const wasOpen = !modal.classList.contains("hidden");
     modal.classList.remove("hidden");
+    if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+      window.notifyBackSurfaceChanged();
+    }
   }
 }
 
@@ -214,6 +234,10 @@ function closeSearchService() {
   const modal = document.getElementById("search-service-modal");
 
   if (modal) {
+    const wasOpen = !modal.classList.contains("hidden");
     modal.classList.add("hidden");
+    if (wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+      window.notifyBackSurfaceChanged();
+    }
   }
 }

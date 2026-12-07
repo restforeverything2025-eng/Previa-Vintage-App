@@ -84,6 +84,7 @@ function openLightbox(images, index = 0) {
   }
 
   const lightboxEl = document.getElementById("lightbox");
+  const wasOpen = getComputedStyle(lightboxEl).display !== "none";
   lightboxEl.style.display = "flex";
   document.body.style.overflow = "hidden";
 
@@ -92,6 +93,10 @@ function openLightbox(images, index = 0) {
 
   document.getElementById("lightbox-image").src =
     currentImages[currentImageIndex];
+
+  if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+    window.notifyBackSurfaceChanged();
+  }
 }
 
 function openCurrentImage() {
@@ -110,8 +115,14 @@ function openCurrentImage() {
 
 function closeLightbox() {
   resetZoom();
-  document.getElementById("lightbox").style.display = "none";
+  const lightbox = document.getElementById("lightbox");
+  const wasOpen = getComputedStyle(lightbox).display !== "none";
+  lightbox.style.display = "none";
   document.body.style.overflow = "";
+
+  if (wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+    window.notifyBackSurfaceChanged();
+  }
 }
 
 function nextImage() {

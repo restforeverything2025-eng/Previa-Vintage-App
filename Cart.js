@@ -105,13 +105,19 @@ const Cart = (() => {
         return items.map(item => formatPrice(item)).join(" + ");
     }
 
-    function open() {
+    function open(options = {}) {
         const modal = document.getElementById("cart-modal");
         if (!modal) return;
 
+        const wasOpen = modal.classList.contains("visible");
         render();
         modal.classList.add("visible");
         document.body.classList.add("cart-open");
+
+        if (!wasOpen && options?.notify !== false &&
+            typeof window.notifyBackSurfaceChanged === "function") {
+            window.notifyBackSurfaceChanged();
+        }
     }
 
     function isOpen() {
@@ -146,18 +152,24 @@ const Cart = (() => {
 
     }
 
-    close();
+    close({ notify: false });
 
     OrderModal.openCart(items);
 
 }
 
-    function close() {
+    function close(options = {}) {
         const modal = document.getElementById("cart-modal");
         if (!modal) return;
 
+        const wasOpen = modal.classList.contains("visible");
         modal.classList.remove("visible");
         document.body.classList.remove("cart-open");
+
+        if (wasOpen && options?.notify !== false &&
+            typeof window.notifyBackSurfaceChanged === "function") {
+            window.notifyBackSurfaceChanged();
+        }
     }
 
     function render() {

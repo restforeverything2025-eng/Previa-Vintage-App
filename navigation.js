@@ -11,6 +11,9 @@ let currentScreen = {
     scroll: {}
 };
 let backStack = [];
+let telegramBackButton = null;
+let telegramBackButtonInitialized = false;
+let telegramBackButtonVisible = null;
 
 function setNavigationSource(source) {
     navigationSource = source;
@@ -44,6 +47,7 @@ function applyCurrentScreen(screen) {
     if (typeof Sorting !== "undefined") {
         Sorting.syncButtonVisibility(currentScreen);
     }
+    syncTelegramBackButtonVisibility();
 }
 
 function captureCurrentScreen() {
@@ -234,6 +238,78 @@ function updateNavigation() {
     if (!backButton) return;
 
     backButton.style.display = currentView === "home" ? "none" : "flex";
+    syncTelegramBackButtonVisibility();
+}
+
+function syncTelegramBackButtonVisibility() {
+    if (!telegramBackButton) return false;
+
+    const shouldShow =
+        currentView !== "home" || hasActiveBackSurface();
+
+    if (shouldShow === telegramBackButtonVisible) return true;
+
+    if (shouldShow) {
+        telegramBackButton.show();
+    } else {
+        telegramBackButton.hide();
+    }
+
+    telegramBackButtonVisible = shouldShow;
+    return true;
+}
+
+function hasActiveBackSurface() {
+    if (typeof OrderModal !== "undefined" && OrderModal.isOpen()) return true;
+    if (typeof Cart !== "undefined" && Cart.isOpen()) return true;
+    if (typeof Sorting !== "undefined" && Sorting.isOpen()) return true;
+
+    const lightbox = document.getElementById("lightbox");
+    if (lightbox && getComputedStyle(lightbox).display !== "none") return true;
+
+    const informationalSurfaceIds = [
+        "about-modal",
+        "delivery-modal",
+        "search-service-modal",
+        "immerse-modal"
+    ];
+
+    return informationalSurfaceIds.some(id => {
+        const surface = document.getElementById(id);
+        return surface && !surface.classList.contains("hidden");
+    });
+}
+
+function notifyBackSurfaceChanged() {
+    return syncTelegramBackButtonVisibility();
+}
+
+function initializeTelegramBackButton() {
+    if (telegramBackButtonInitialized) {
+        syncTelegramBackButtonVisibility();
+        return true;
+    }
+
+    const backButton =
+        typeof TelegramBridge !== "undefined" &&
+        typeof TelegramBridge.getBackButton === "function"
+            ? TelegramBridge.getBackButton()
+            : null;
+
+    if (
+        !backButton ||
+        typeof backButton.show !== "function" ||
+        typeof backButton.hide !== "function" ||
+        typeof backButton.onClick !== "function"
+    ) {
+        return false;
+    }
+
+    telegramBackButton = backButton;
+    backButton.onClick(handleBackButton);
+    telegramBackButtonInitialized = true;
+    syncTelegramBackButtonVisibility();
+    return true;
 }
 
 function handleBackButton() {

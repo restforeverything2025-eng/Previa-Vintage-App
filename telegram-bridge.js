@@ -509,6 +509,16 @@ const TelegramBridge = (() => {
         return isMiniApp();
     }
 
+    function getBackButton() {
+
+        const webApp = getMiniApp();
+
+        return webApp && webApp.BackButton
+            ? webApp.BackButton
+            : null;
+
+    }
+
     function clear() {
 
         authentication = null;
@@ -533,6 +543,7 @@ const TelegramBridge = (() => {
         restore,
         getAuthentication,
         isTelegramMiniApp,
+        getBackButton,
         ready,
         clear
     };

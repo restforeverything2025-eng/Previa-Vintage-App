@@ -94,6 +94,9 @@ const Sorting = (() => {
     updateOptionState();
     overlay.hidden = false;
     trigger.setAttribute("aria-expanded", "true");
+    if (typeof window.notifyBackSurfaceChanged === "function") {
+      window.notifyBackSurfaceChanged();
+    }
 
     window.requestAnimationFrame(() => {
       positionPanel();
@@ -120,6 +123,9 @@ const Sorting = (() => {
     }
 
     updateOptionState();
+    if (typeof window.notifyBackSurfaceChanged === "function") {
+      window.notifyBackSurfaceChanged();
+    }
     return true;
   }
 
