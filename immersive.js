@@ -74,18 +74,25 @@ function showImmerse() {
 
     }
 
+    const wasOpen = !modal.classList.contains("hidden");
     modal
         .classList
         .remove("hidden");
+
+    if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+        window.notifyBackSurfaceChanged();
+    }
 
 }
 
 function closeImmerse() {
 
-    document
-        .getElementById("immerse-modal")
-        .classList
-        .add("hidden");
+    const modal = document.getElementById("immerse-modal");
+    const wasOpen = !modal.classList.contains("hidden");
+    modal.classList.add("hidden");
+    if (wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+        window.notifyBackSurfaceChanged();
+    }
 
 }
 

@@ -410,12 +410,16 @@ const OrderModal = (() => {
 
             if (openedFromCart) {
 
-                close();
-
-                if (
-                    typeof Cart !== "undefined"
-                ) {
-                    Cart.open();
+                if (close({ notify: false })) {
+                    try {
+                        if (typeof Cart !== "undefined") {
+                            Cart.open({ notify: false });
+                        }
+                    } finally {
+                        if (typeof window.notifyBackSurfaceChanged === "function") {
+                            window.notifyBackSurfaceChanged();
+                        }
+                    }
                 }
 
                 return;
@@ -458,6 +462,7 @@ const OrderModal = (() => {
 
     function open(product) {
 
+        const wasOpen = isOpen();
         createModal();
 
 
@@ -495,10 +500,15 @@ const OrderModal = (() => {
             "order-modal-open"
         );
 
+        if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+            window.notifyBackSurfaceChanged();
+        }
+
     }
 
     function openCart(cartItems) {
 
+    const wasOpen = isOpen();
     createModal();
 
     if (!Array.isArray(cartItems) || !cartItems.length) {
@@ -529,6 +539,10 @@ const OrderModal = (() => {
         "order-modal-open"
     );
 
+    if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+        window.notifyBackSurfaceChanged();
+    }
+
 }
 
     /*
@@ -537,7 +551,7 @@ const OrderModal = (() => {
     =========================================
     */
 
-    function close() {
+    function close(options = {}) {
 
         if (isSubmitting()) {
             return false;
@@ -549,6 +563,7 @@ const OrderModal = (() => {
 
         }
 
+        const wasOpen = isOpen();
 
         modal.classList.add(
             "hidden"
@@ -558,6 +573,11 @@ const OrderModal = (() => {
         document.body.classList.remove(
             "order-modal-open"
         );
+
+        if (wasOpen && options?.notify !== false &&
+            typeof window.notifyBackSurfaceChanged === "function") {
+            window.notifyBackSurfaceChanged();
+        }
 
         return true;
 
@@ -582,8 +602,16 @@ const OrderModal = (() => {
 
         if (currentStep === 2) {
             if (openedFromCart) {
-                if (close() && typeof Cart !== "undefined") {
-                    Cart.open();
+                if (close({ notify: false })) {
+                    try {
+                        if (typeof Cart !== "undefined") {
+                            Cart.open({ notify: false });
+                        }
+                    } finally {
+                        if (typeof window.notifyBackSurfaceChanged === "function") {
+                            window.notifyBackSurfaceChanged();
+                        }
+                    }
                 }
             } else {
                 goToProductsStep();
