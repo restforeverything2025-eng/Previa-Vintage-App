@@ -1282,6 +1282,17 @@ function formatProductCode(sku) {
 
     }
 
+    /*
+    =========================================
+    Get Current Order Items
+    =========================================
+    */
+
+    function getItems() {
+
+        return items.map((product) => ({ ...product }));
+
+    }
 
     /*
     =========================================
@@ -1294,6 +1305,8 @@ function formatProductCode(sku) {
         open,
 
         openCart,
+
+        getItems,
 
         isOpen,
 

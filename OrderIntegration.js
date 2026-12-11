@@ -72,12 +72,19 @@ Does NOT:
         });
     }
 
-    function buildDraft(form) {
+     function buildDraft(form) {
         const formData = new FormData(form);
-        const cartProducts =
-            typeof Cart !== "undefined" && typeof Cart.getItems === "function"
-                ? Cart.getItems()
-                : [];
+
+        if (
+            typeof OrderModal === "undefined" ||
+            typeof OrderModal.getItems !== "function"
+        ) {
+            throw new Error(
+                "OrderIntegration.buildDraft(): OrderModal.getItems() is not available.",
+            );
+        }
+
+        const orderProducts = OrderModal.getItems();
 
         return {
             customer_name: formData.get("customer_name"),
@@ -85,10 +92,10 @@ Does NOT:
             contact_preferences: formData.getAll("contact_preferences"),
             email: formData.get("email"),
             payment_method: formData.get("payment_method"),
-            items: cartProducts.map(product => ({
+            items: orderProducts.map((product) => ({
                 sku: product.sku || "",
-                quantity: 1
-            }))
+                quantity: 1,
+            })),
         };
     }
 
