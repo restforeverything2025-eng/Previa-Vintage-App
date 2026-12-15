@@ -210,9 +210,24 @@ h2{
     transition:0.3s;
 }
 
+/* Native product link covering the non-interactive card area */
+.card-product-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.card-product-link:focus-visible::after {
+    outline: 2px solid #8b7137;
+    outline-offset: -4px;
+    border-radius: 8px;
+}
+
 .sale-badge{
 
     position:absolute;
+    pointer-events:none;
 
     top:6px;
     left:6px;
@@ -248,6 +263,7 @@ h2{
 .favorite-button{
 
     position:absolute;
+    z-index:2;
 
     top:16px;
 
@@ -1929,6 +1945,9 @@ body:not(.light-theme) .instagram-link{
 
 .related-card{
 
+    display:block;
+    color:inherit;
+    text-decoration:none;
     flex:0 0 auto;
 
     width:135px;
@@ -3888,6 +3907,8 @@ body.order-modal-open {
 /* Cart button — responsive sizing */
 
 .products-grid > .card > .cart-add-button {
+    position: relative;
+    z-index: 2;
     flex: 0 0 auto;
     width: 100%;
     max-width: 190px;

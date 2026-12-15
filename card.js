@@ -3,12 +3,29 @@
    Shared product card renderer
 ========================================= */
 
+function escapeCardAttribute(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
+function getProductCardUrl(productId) {
+    return `${window.location.pathname}?product=${encodeURIComponent(productId)}`;
+}
+
 function renderProductCard(
     product,
     source = "category",
     showStatus = true
 )
 {
+
+    const productUrl = escapeCardAttribute(getProductCardUrl(product.id));
+    const productName = escapeCardAttribute(product.name);
+    const productSource = escapeCardAttribute(source);
 
     const cartButton = product.status === "available"
         ? `
@@ -24,10 +41,15 @@ function renderProductCard(
         : "";
 
     return `
-        <div
-            class="card"
-            onclick="showProduct('${product.id}', '${source}')"
-        >
+        <div class="card">
+
+        <a
+            class="card-product-link"
+            data-product-link
+            data-product-source="${productSource}"
+            href="${productUrl}"
+            aria-label="Переглянути товар: ${productName}"
+        ></a>
 
         <div
             class="favorite-button ${Favorites.has(product.id) ? "active" : ""}"
@@ -95,12 +117,17 @@ function renderProductCard(
 }
 
 function renderRelatedProductCard(product) {
+    const productUrl = escapeCardAttribute(getProductCardUrl(product.id));
+    const productName = escapeCardAttribute(product.name);
 
     return `
 
-        <div
+        <a
             class="related-card"
-            onclick="showProduct('${product.id}', 'related')"
+            data-product-link
+            data-product-source="related"
+            href="${productUrl}"
+            aria-label="Переглянути товар: ${productName}"
         >
 
             <img
@@ -116,7 +143,7 @@ function renderRelatedProductCard(product) {
 
             </div>
 
-        </div>
+        </a>
 
     `;
 
