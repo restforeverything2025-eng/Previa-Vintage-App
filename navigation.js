@@ -297,6 +297,16 @@ function syncTelegramBackButtonVisibility() {
 }
 
 function hasActiveBackSurface() {
+    const deliveryModal = document.getElementById("delivery-modal");
+
+    if (
+        deliveryModal &&
+        !deliveryModal.classList.contains("hidden") &&
+        deliveryModal.classList.contains("delivery-modal-over-order")
+    ) {
+        return true;
+    }
+
     if (typeof OrderModal !== "undefined" && OrderModal.isOpen()) return true;
     if (typeof Cart !== "undefined" && Cart.isOpen()) return true;
     if (typeof Sorting !== "undefined" && Sorting.isOpen()) return true;
@@ -350,6 +360,17 @@ function initializeTelegramBackButton() {
 }
 
 function handleBackButton() {
+    const deliveryModal = document.getElementById("delivery-modal");
+
+    if (
+        deliveryModal &&
+        !deliveryModal.classList.contains("hidden") &&
+        deliveryModal.classList.contains("delivery-modal-over-order")
+    ) {
+        closeDelivery();
+        return true;
+    }
+
     if (
         typeof OrderModal !== "undefined" &&
         OrderModal.handleBack()

@@ -2275,6 +2275,32 @@ body:not(.light-theme) .instagram-link{
 
 }
 
+.immerse-modal.delivery-modal-over-order {
+    z-index: 12000;
+}
+
+#order-form .order-terms {
+    display: block;
+    margin: 14px 0;
+    line-height: 1.4;
+}
+
+#order-form .order-terms input[type="checkbox"] {
+    display: inline-block;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px;
+    max-width: 14px;
+    padding: 0 !important;
+    margin: 0 6px 0 0;
+    vertical-align: -2px;
+}
+
+#order-form .order-terms span,
+#order-form .order-terms a {
+    display: inline;
+}
+
 .immerse-window{
 
     width:min(420px,90%);

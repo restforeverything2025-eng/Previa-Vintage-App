@@ -194,12 +194,19 @@ function closeAbout() {
   }
 }
 
-function showDelivery() {
+function showDelivery(options = {}) {
   const modal = document.getElementById("delivery-modal");
 
   if (modal) {
     const wasOpen = !modal.classList.contains("hidden");
+
+    modal.classList.toggle(
+      "delivery-modal-over-order",
+      options.aboveOrder === true
+    );
+
     modal.classList.remove("hidden");
+
     if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
       window.notifyBackSurfaceChanged();
     }
@@ -211,7 +218,10 @@ function closeDelivery() {
 
   if (modal) {
     const wasOpen = !modal.classList.contains("hidden");
+
     modal.classList.add("hidden");
+    modal.classList.remove("delivery-modal-over-order");
+
     if (wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
       window.notifyBackSurfaceChanged();
     }
