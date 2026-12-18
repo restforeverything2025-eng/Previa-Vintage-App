@@ -3958,3 +3958,45 @@ body.order-modal-open {
     flex: 0 0 50px;
     margin-top: 8px;
 }
+
+/* =========================================
+   NewCatalog — Compact Mobile Product Cards
+========================================= */
+
+@media (max-width: 767px) {
+
+    /* Card spacing */
+    .products-grid > .card {
+        padding: 18px;
+    }
+
+    /* Image wrapper */
+    .products-grid > .card > .catalog-image-wrapper {
+        margin-top: 42px;
+    }
+
+    /* Product image */
+    .products-grid > .card .catalog-image {
+        height: 140px;
+    }
+
+    /* Product title */
+    .products-grid > .card > h3 {
+        font-size: 18px;
+        line-height: 1.2;
+        margin: 4px 0 4px;
+    }
+
+    /* Product status */
+    .products-grid > .card > [data-product-status] {
+        min-height: 30px;
+        margin-top: 6px;
+    }
+
+    /* Cart button */
+    .products-grid > .card > .cart-add-button {
+        min-height: 38px;
+        margin-top: 6px;
+    }
+
+}
