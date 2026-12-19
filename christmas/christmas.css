@@ -1,0 +1,71 @@
+/* NewCatalog — Elegant Christmas: isolated seasonal styles. */
+.christmas-snow-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    contain: strict;
+}
+
+.christmas-snowflake {
+    position: absolute;
+    top: -24px;
+    display: block;
+    color: rgba(255, 255, 255, .92);
+    line-height: 1;
+    text-shadow: 0 1px 3px rgba(70, 78, 88, .24), 0 0 7px rgba(255, 255, 255, .72);
+    will-change: transform;
+    animation: christmas-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+@keyframes christmas-snowfall {
+    0% { transform: translate3d(0, -4vh, 0) rotate(0deg); }
+    50% {
+        transform: translate3d(calc(var(--snow-drift) * .55), 48vh, 0)
+            rotate(calc(var(--snow-rotation) * .5));
+    }
+    100% {
+        transform: translate3d(var(--snow-drift), 108vh, 0)
+            rotate(var(--snow-rotation));
+    }
+}
+
+/* Subtle snow edge on product cards; class is reapplied after catalog rerenders. */
+.products-grid > .card.christmas-card-snow {
+    position: relative;
+}
+
+.products-grid > .card.christmas-card-snow::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 8px;
+    right: 8px;
+    height: 5px;
+    border-radius: 0 0 55% 55%;
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.98) 0 35%, transparent 38%),
+        radial-gradient(ellipse at 48% 0%, rgba(255,255,255,.92) 0 42%, transparent 45%),
+        radial-gradient(ellipse at 83% 0%, rgba(255,255,255,.96) 0 36%, transparent 39%);
+    filter: drop-shadow(0 1px 1px rgba(90,75,55,.12));
+    pointer-events: none;
+}
+
+.christmas-effects-disabled .christmas-snow-layer { display: none; }
+
+@media (max-width: 767px) {
+    .christmas-snow-layer { opacity: .82; }
+    .christmas-snowflake { text-shadow: 0 1px 3px rgba(70,78,88,.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-snow-layer,
+    .christmas-snowflake,
+    .christmas-card-snow::before {
+        display: none !important;
+        animation: none !important;
+    }
+}
