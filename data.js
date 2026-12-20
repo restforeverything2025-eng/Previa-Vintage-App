@@ -1,7 +1,7 @@
 const exchangeRate = {
   "eurToUah": 48.771,
   "source": "Monobank",
-  "updated": "2026-12-19"
+  "updated": "2026-12-20"
 };
 
 const products = [
@@ -2177,11 +2177,11 @@ const products = [
     "brand": "Yves Saint Laurent",
     "name": "Колекційне кольє-серце YSL «Amber Heart» Франція",
     "currency": "EUR",
-    "price": 450,
+    "price": 1,
     "sale": false,
     "salePercent": "",
     "oldPrice": "",
-    "status": "available",
+    "status": "sold",
     "dateAdded": "2026-11-07",
     "eraFrom": 1990,
     "eraTo": 2000,
