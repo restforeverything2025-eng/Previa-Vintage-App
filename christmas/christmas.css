@@ -1,4 +1,6 @@
-/* NewCatalog — Elegant Christmas: isolated seasonal styles. */
+/* NewCatalog — Elegant Christmas v4: isolated seasonal styles. */
+
+/* Falling snow: decorative only; it never intercepts clicks or scrolling. */
 .christmas-snow-layer {
     position: fixed;
     inset: 0;
@@ -32,39 +34,135 @@
     }
 }
 
-/* Subtle snow edge on product cards; class is reapplied after catalog rerenders. */
-.products-grid > .card.christmas-card-snow {
-    position: relative;
+/* NewCatalog — Elegant Christmas v5: isolated seasonal styles. */
+
+/* Falling snow: decorative only; it never intercepts clicks or scrolling. */
+.christmas-snow-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    contain: strict;
 }
 
-.products-grid > .card.christmas-card-snow::before {
+.christmas-snowflake {
+    position: absolute;
+    top: -24px;
+    display: block;
+    color: rgba(255, 255, 255, .92);
+    line-height: 1;
+    text-shadow: 0 1px 3px rgba(70, 78, 88, .24), 0 0 7px rgba(255, 255, 255, .72);
+    will-change: transform;
+    animation: christmas-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+@keyframes christmas-snowfall {
+    0% { transform: translate3d(0, -4vh, 0) rotate(0deg); }
+    50% {
+        transform: translate3d(calc(var(--snow-drift) * .55), 48vh, 0)
+            rotate(calc(var(--snow-rotation) * .5));
+    }
+    100% {
+        transform: translate3d(var(--snow-drift), 108vh, 0)
+            rotate(var(--snow-rotation));
+    }
+}
+
+/*
+ * Elegant multicolor Christmas garland above the search bar.
+ */
+
+.christmas-season-active #search-container {
+    margin-top: 46px;
+}
+
+.christmas-season-active #search-container::before,
+.christmas-season-active #search-container::after {
     content: "";
     position: absolute;
-    z-index: 3;
-    top: 0;
-    left: 8px;
-    right: 8px;
-    height: 5px;
-    border-radius: 0 0 55% 55%;
-    background:
-        radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.98) 0 35%, transparent 38%),
-        radial-gradient(ellipse at 48% 0%, rgba(255,255,255,.92) 0 42%, transparent 45%),
-        radial-gradient(ellipse at 83% 0%, rgba(255,255,255,.96) 0 36%, transparent 39%);
-    filter: drop-shadow(0 1px 1px rgba(90,75,55,.12));
+    z-index: 1;
+    top: -43px;
+    left: 20px;
+    right: 20px;
+    height: 38px;
+    background-repeat: repeat-x;
+    background-position: center top;
+    background-size: 200px 38px;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Main wire and warm multicolor bulbs */
+.christmas-season-active #search-container::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='38' viewBox='0 0 200 38'%3E%3Cpath d='M0 4 Q100 37 200 4' fill='none' stroke='%23765d36' stroke-width='1.2'/%3E%3Cg stroke='%238a6f3d' stroke-width='1'%3E%3Cpath d='M25 10v5 M75 22v5 M125 22v5 M175 10v5'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='25' cy='18' r='7' fill='%23f4c66a' opacity='.18'/%3E%3Ccircle cx='25' cy='18' r='3' fill='%23fff1bd'/%3E%3Ccircle cx='75' cy='30' r='7' fill='%23b83232' opacity='.2'/%3E%3Ccircle cx='75' cy='30' r='3' fill='%23d94a43'/%3E%3Ccircle cx='125' cy='30' r='7' fill='%232d875b' opacity='.2'/%3E%3Ccircle cx='125' cy='30' r='3' fill='%2349a878'/%3E%3Ccircle cx='175' cy='18' r='7' fill='%235b9bbd' opacity='.2'/%3E%3Ccircle cx='175' cy='18' r='3' fill='%238ac9e8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Soft secondary glow */
+.christmas-season-active #search-container::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='38' viewBox='0 0 200 38'%3E%3Ccircle cx='25' cy='18' r='6' fill='%23fff0bd' opacity='.25'/%3E%3Ccircle cx='75' cy='30' r='6' fill='%23e45a50' opacity='.22'/%3E%3Ccircle cx='125' cy='30' r='6' fill='%2354b987' opacity='.22'/%3E%3Ccircle cx='175' cy='18' r='6' fill='%238ac9e8' opacity='.22'/%3E%3C/svg%3E");
+    animation: christmas-garland-twinkle 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes christmas-garland-twinkle {
+    0% { opacity: .55; }
+    100% { opacity: 1; }
+}
+
+/* Santa hat sits at the upper-left of the basket, away from its count bubble. */
+
+.christmas-season-active #cart-nav-button::before {
+    content: "";
+    position: absolute;
+    z-index: 4;
+
+    top: -30px;
+    left: -13px;
+
+    width: 47px;
+    height: 41px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cpath d='M8 39 C15 19 28 7 49 5 C47 18 50 30 57 39 Z' fill='%23a92727' stroke='%23f8eee0' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M5 38 C18 34 43 34 59 39 C62 41 60 48 56 48 L9 47 C3 46 1 41 5 38 Z' fill='%23fff8ed' stroke='%23eadfce' stroke-width='2'/%3E%3Ccircle cx='49' cy='5' r='5' fill='%23fff8ed' stroke='%23eadfce' stroke-width='2'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    transform: rotate(-12deg);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
+
     pointer-events: none;
 }
 
-.christmas-effects-disabled .christmas-snow-layer { display: none; }
+/* The basket count must always render above the hat. */
+.christmas-season-active #cart-nav-button .cart-count {
+    z-index: 6;
+}
+
+.christmas-effects-disabled .christmas-snow-layer {
+    display: none;
+}
 
 @media (max-width: 767px) {
     .christmas-snow-layer { opacity: .82; }
-    .christmas-snowflake { text-shadow: 0 1px 3px rgba(70,78,88,.2); }
+    .christmas-snowflake { text-shadow: 0 1px 3px rgba(70, 78, 88, .2); }
+
+    .christmas-season-active .home-btn::before,
+    .christmas-season-active .cart-add-button::before {
+        height: 9px;
+    }
+
+    .christmas-season-active #cart-nav-button::before {
+    width: 39px;
+    height: 34px;
+    top: -23px;
+    left: -11px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .christmas-snow-layer,
-    .christmas-snowflake,
-    .christmas-card-snow::before {
+    .christmas-snowflake {
         display: none !important;
         animation: none !important;
     }
