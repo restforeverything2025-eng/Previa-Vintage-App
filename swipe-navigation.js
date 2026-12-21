@@ -17,6 +17,7 @@
     "[role='checkbox']",
     "[role='radio']",
     ".subcategory-menu",
+    "#lightbox",
     ".close-lightbox",
     ".lightbox-prev",
     ".lightbox-next",

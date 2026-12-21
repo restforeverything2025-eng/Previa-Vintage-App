@@ -1479,6 +1479,8 @@ img{
 
     align-items:center;
 
+    overscroll-behavior:contain;
+
 }
 
 .lightbox-image {
@@ -1489,14 +1491,17 @@ img{
     border-radius: 10px;
     box-shadow: 0 0 35px rgba(0, 0, 0, .45);
     cursor: zoom-in; /* Курсор лупы с плюсом */
-    touch-action: none; /* Отключает дергание экрана в Telegram при движении пальцем */
-    transition: opacity .22s ease, transform .22s ease;
-    animation: zoomIn .18s ease;
+    touch-action: pan-y; /* Сохраняет стандартные вертикальные жесты на обычном фото */
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    transition: opacity .22s cubic-bezier(0.22, 1, 0.36, 1),
+                transform .22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lightbox-image.zoomed {
     transform: scale(2.5); /* Увеличение в 2.5 раза */
     cursor: zoom-out; /* Курсор лупы с минусом */
+    touch-action: none; /* Блокирует дергание экрана при панорамировании лупы */
     transition: transform .15s ease-out;
 }
 
@@ -1633,31 +1638,11 @@ img{
 
 }
 
-@keyframes zoomIn{
-
-    from{
-
-        transform:scale(.94);
-
-        opacity:0;
-
-    }
-
-    to{
-
-        transform:scale(1);
-
-        opacity:1;
-
-    }
-
-}
-
 .lightbox-image.fade{
 
     opacity:0;
 
-    transform:scale(.98);
+    transform:scale(.985);
 
 }
 

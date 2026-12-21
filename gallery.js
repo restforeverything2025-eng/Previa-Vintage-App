@@ -1,15 +1,37 @@
 /*
 =========================================================
 PREVIA Gallery
-Version: 1.1 (with Zoom)
+Version: 1.4 (Validated index + Safe swipe + Click guard + Preload + Zoom)
 Status: Development
 =========================================================
 */
 
 let isZoomed = false;
+let isSwiping = false;
+let swipeStartX = 0;
+let swipeStartY = 0;
+let lightboxTransitionId = 0;
+let suppressNextClickUntil = 0;
+
+const preloadedImages = new Map();
+const LIGHTBOX_FADE_MS = 220;
+const MIN_SWIPE_DISTANCE = 50;
+const SWIPE_HORIZONTAL_RATIO = 1.2;
+const SWIPE_CLICK_SUPPRESS_MS = 350;
+const SWIPE_EXCLUDED_CONTROLS = ".close-lightbox, .lightbox-prev, .lightbox-next";
+
+function normalizeImageIndex(index, length) {
+  if (!Number.isFinite(length) || length <= 0) return 0;
+  const parsed = Number(index);
+  if (!Number.isInteger(parsed)) return 0;
+  if (parsed < 0) return 0;
+  if (parsed >= length) return length - 1;
+  return parsed;
+}
 
 function resetZoom() {
   isZoomed = false;
+  isSwiping = false;
   const image = document.getElementById("lightbox-image");
   if (image) {
     image.classList.remove("zoomed");
@@ -19,23 +41,96 @@ function resetZoom() {
 
 function updateZoomOrigin(clientX, clientY) {
   const image = document.getElementById("lightbox-image");
+  if (!image) return;
   const rect = image.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
   const x = ((clientX - rect.left) / rect.width) * 100;
   const y = ((clientY - rect.top) / rect.height) * 100;
   image.style.transformOrigin = `${x}% ${y}%`;
 }
 
-// Инициализация событий лупы после загрузки страницы
+function preloadImage(src) {
+  if (!src) return Promise.resolve();
+  if (preloadedImages.has(src)) {
+    return preloadedImages.get(src);
+  }
+
+  const promise = new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
+
+    if (typeof img.decode === "function") {
+      img.decode().then(resolve).catch(() => {
+        if (img.complete) {
+          resolve();
+        } else {
+          img.onload = resolve;
+          img.onerror = resolve;
+        }
+      });
+    } else if (img.complete) {
+      resolve();
+    } else {
+      img.onload = resolve;
+      img.onerror = resolve;
+    }
+  });
+
+  preloadedImages.set(src, promise);
+  return promise;
+}
+
+function preloadAdjacentImages(images, index) {
+  if (!Array.isArray(images) || images.length <= 1) return;
+  const safeIndex = normalizeImageIndex(index, images.length);
+  const nextIndex = (safeIndex + 1) % images.length;
+  const prevIndex = (safeIndex - 1 + images.length) % images.length;
+  preloadImage(images[nextIndex]);
+  preloadImage(images[prevIndex]);
+}
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function revealLightboxImage(image, src, token) {
+  if (token !== lightboxTransitionId || !image || !src) return;
+  image.src = src;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (token !== lightboxTransitionId) return;
+      image.classList.remove("fade");
+    });
+  });
+}
+
+// Инициализация событий лупы и свайпа один раз после загрузки страницы
 document.addEventListener("DOMContentLoaded", () => {
+  const lightboxEl = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-image");
+
+  if (lightboxEl) {
+    lightboxEl.addEventListener("touchstart", handleTouchStart, { passive: true });
+    lightboxEl.addEventListener("touchend", handleTouchEnd, { passive: true });
+    lightboxEl.addEventListener("touchcancel", resetSwipeState, { passive: true });
+  }
+
   if (!lightboxImg) return;
 
   // Клик или тап по фото включает/выключает лупу
   lightboxImg.addEventListener("click", (e) => {
     e.stopPropagation();
+
+    if (Date.now() < suppressNextClickUntil) {
+      suppressNextClickUntil = 0;
+      return;
+    }
+
     isZoomed = !isZoomed;
 
     if (isZoomed) {
+      isSwiping = false;
       updateZoomOrigin(e.clientX, e.clientY);
       lightboxImg.classList.add("zoomed");
     } else {
@@ -53,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
   lightboxImg.addEventListener(
     "touchmove",
     (e) => {
-      if (!isZoomed) return;
+      if (!isZoomed || !e.touches || !e.touches.length) return;
       e.preventDefault();
       e.stopPropagation();
       const touch = e.touches[0];
@@ -64,35 +159,50 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function changeMainImage(imageSrc) {
-  document.getElementById("main-product-image").src = imageSrc;
+  const mainImg = document.getElementById("main-product-image");
+  if (mainImg && imageSrc) {
+    mainImg.src = imageSrc;
+  }
 }
 
 function openLightbox(images, index = 0) {
+  if (!Array.isArray(images) || images.length === 0) return;
+
   resetZoom();
+  const token = ++lightboxTransitionId;
   currentImages = images;
-  currentImageIndex = index;
+  currentImageIndex = normalizeImageIndex(index, images.length);
 
   const prevButton = document.querySelector(".lightbox-prev");
   const nextButton = document.querySelector(".lightbox-next");
 
-  if (images.length <= 1) {
-    prevButton.style.display = "none";
-    nextButton.style.display = "none";
-  } else {
-    prevButton.style.display = "";
-    nextButton.style.display = "";
+  if (prevButton && nextButton) {
+    if (images.length <= 1) {
+      prevButton.style.display = "none";
+      nextButton.style.display = "none";
+    } else {
+      prevButton.style.display = "";
+      nextButton.style.display = "";
+    }
   }
 
   const lightboxEl = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-image");
+  if (!lightboxEl || !lightboxImg) return;
+
   const wasOpen = getComputedStyle(lightboxEl).display !== "none";
+  const targetSrc = currentImages[currentImageIndex];
+  if (!targetSrc) return;
+
+  // Скрываем перед показом, чтобы не мелькало предыдущее фото
+  lightboxImg.classList.add("fade");
   lightboxEl.style.display = "flex";
   document.body.style.overflow = "hidden";
 
-  lightboxEl.addEventListener("touchstart", handleTouchStart);
-  lightboxEl.addEventListener("touchend", handleTouchEnd);
-
-  document.getElementById("lightbox-image").src =
-    currentImages[currentImageIndex];
+  preloadImage(targetSrc).then(() => {
+    revealLightboxImage(lightboxImg, targetSrc, token);
+  });
+  preloadAdjacentImages(currentImages, currentImageIndex);
 
   if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
     window.notifyBackSurfaceChanged();
@@ -100,86 +210,118 @@ function openLightbox(images, index = 0) {
 }
 
 function openCurrentImage() {
-  const currentSrc = document.getElementById("main-product-image").src;
+  if (!Array.isArray(currentImages) || currentImages.length === 0) return;
 
-  currentImageIndex = currentImages.findIndex((image) =>
+  const mainImg = document.getElementById("main-product-image");
+  const currentSrc = mainImg ? mainImg.src : "";
+
+  const foundIndex = currentImages.findIndex((image) =>
     currentSrc.includes(image),
   );
-
-  if (currentImageIndex < 0) {
-    currentImageIndex = 0;
-  }
+  currentImageIndex = normalizeImageIndex(foundIndex, currentImages.length);
 
   openLightbox(currentImages, currentImageIndex);
 }
 
 function closeLightbox() {
   resetZoom();
+  lightboxTransitionId++;
+
   const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-image");
+  if (!lightbox) return;
+
   const wasOpen = getComputedStyle(lightbox).display !== "none";
   lightbox.style.display = "none";
   document.body.style.overflow = "";
+
+  if (lightboxImg) {
+    lightboxImg.classList.add("fade");
+    lightboxImg.removeAttribute("src");
+  }
 
   if (wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
     window.notifyBackSurfaceChanged();
   }
 }
 
-function nextImage() {
+function switchLightboxImage(step) {
+  if (!Array.isArray(currentImages) || currentImages.length <= 1) return;
+
   resetZoom();
   const image = document.getElementById("lightbox-image");
+  if (!image) return;
 
+  const token = ++lightboxTransitionId;
+  const safeCurrent = normalizeImageIndex(currentImageIndex, currentImages.length);
+  currentImageIndex =
+    (safeCurrent + step + currentImages.length) % currentImages.length;
+
+  const targetSrc = currentImages[currentImageIndex];
+  if (!targetSrc) return;
+
+  preloadAdjacentImages(currentImages, currentImageIndex);
   image.classList.add("fade");
 
-  setTimeout(() => {
-    currentImageIndex++;
+  Promise.all([wait(LIGHTBOX_FADE_MS), preloadImage(targetSrc)]).then(() => {
+    revealLightboxImage(image, targetSrc, token);
+  });
+}
 
-    if (currentImageIndex >= currentImages.length) {
-      currentImageIndex = 0;
-    }
-
-    image.src = currentImages[currentImageIndex];
-    image.classList.remove("fade");
-  }, 120);
+function nextImage() {
+  switchLightboxImage(1);
 }
 
 function previousImage() {
-  resetZoom();
-  const image = document.getElementById("lightbox-image");
+  switchLightboxImage(-1);
+}
 
-  image.classList.add("fade");
-
-  setTimeout(() => {
-    currentImageIndex--;
-
-    if (currentImageIndex < 0) {
-      currentImageIndex = currentImages.length - 1;
-    }
-
-    image.src = currentImages[currentImageIndex];
-    image.classList.remove("fade");
-  }, 120);
+function resetSwipeState() {
+  isSwiping = false;
 }
 
 function handleTouchStart(event) {
-  if (isZoomed) return; // Не начинаем свайп, если фото приближено
-  touchStartX = event.changedTouches[0].screenX;
-}
-
-function handleTouchEnd(event) {
-  if (isZoomed) return; // Не листаем фото при движении пальцем в режиме лупы
-  touchEndX = event.changedTouches[0].screenX;
-  handleSwipe();
-}
-
-function handleSwipe() {
-  const distance = touchEndX - touchStartX;
-
-  if (Math.abs(distance) < 50) {
+  if (
+    isZoomed ||
+    !Array.isArray(currentImages) ||
+    currentImages.length <= 1 ||
+    !event.touches ||
+    event.touches.length !== 1 ||
+    (event.target &&
+      typeof event.target.closest === "function" &&
+      event.target.closest(SWIPE_EXCLUDED_CONTROLS))
+  ) {
+    resetSwipeState();
     return;
   }
 
-  if (distance > 0) {
+  isSwiping = true;
+  swipeStartX = event.touches[0].screenX;
+  swipeStartY = event.touches[0].screenY;
+}
+
+function handleTouchEnd(event) {
+  if (!isSwiping || isZoomed || !event.changedTouches || !event.changedTouches.length) {
+    resetSwipeState();
+    return;
+  }
+
+  const endX = event.changedTouches[0].screenX;
+  const endY = event.changedTouches[0].screenY;
+  const deltaX = endX - swipeStartX;
+  const deltaY = endY - swipeStartY;
+  resetSwipeState();
+
+  if (
+    Math.abs(deltaX) < MIN_SWIPE_DISTANCE ||
+    Math.abs(deltaX) <= Math.abs(deltaY) * SWIPE_HORIZONTAL_RATIO
+  ) {
+    return;
+  }
+
+  suppressNextClickUntil = Date.now() + SWIPE_CLICK_SUPPRESS_MS;
+
+  if (deltaX > 0) {
     previousImage();
   } else {
     nextImage();
