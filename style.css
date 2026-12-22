@@ -1499,7 +1499,7 @@ img{
 }
 
 .lightbox-image.zoomed {
-    transform: scale(2.5); /* Увеличение в 2.5 раза */
+    transform: scale(1.8); /* Увеличение в 1.8 раза */
     cursor: zoom-out; /* Курсор лупы с минусом */
     touch-action: none; /* Блокирует дергание экрана при панорамировании лупы */
     transition: transform .15s ease-out;
