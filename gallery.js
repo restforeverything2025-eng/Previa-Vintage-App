@@ -94,14 +94,41 @@ function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function revealLightboxImage(image, src, token) {
+function clearTransitionClasses(image) {
+  if (!image) return;
+  image.classList.remove(
+    "fade",
+    "slide-out-left",
+    "slide-out-right",
+    "slide-in-left",
+    "slide-in-right",
+  );
+}
+
+function revealLightboxImage(image, src, token, inClass = null) {
   if (token !== lightboxTransitionId || !image || !src) return;
-  image.src = src;
-  requestAnimationFrame(() => {
+
+  if (!inClass) {
+    image.src = src;
     requestAnimationFrame(() => {
-      if (token !== lightboxTransitionId) return;
-      image.classList.remove("fade");
+      requestAnimationFrame(() => {
+        if (token !== lightboxTransitionId) return;
+        clearTransitionClasses(image);
+      });
     });
+    return;
+  }
+
+  image.style.transition = "none";
+  image.src = src;
+  clearTransitionClasses(image);
+  image.classList.add(inClass);
+  void image.offsetWidth;
+  image.style.transition = "";
+
+  requestAnimationFrame(() => {
+    if (token !== lightboxTransitionId) return;
+    image.classList.remove(inClass);
   });
 }
 
@@ -260,11 +287,16 @@ function switchLightboxImage(step) {
   const targetSrc = currentImages[currentImageIndex];
   if (!targetSrc) return;
 
+  const isNext = step > 0;
+  const outClass = isNext ? "slide-out-left" : "slide-out-right";
+  const inClass = isNext ? "slide-in-right" : "slide-in-left";
+
   preloadAdjacentImages(currentImages, currentImageIndex);
-  image.classList.add("fade");
+  clearTransitionClasses(image);
+  image.classList.add(outClass);
 
   Promise.all([wait(LIGHTBOX_FADE_MS), preloadImage(targetSrc)]).then(() => {
-    revealLightboxImage(image, targetSrc, token);
+    revealLightboxImage(image, targetSrc, token, inClass);
   });
 }
 
