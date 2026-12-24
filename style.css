@@ -53,7 +53,7 @@ body.light-theme h2{
 
     font-family:'Cinzel', serif;
 
-    font-size:26px;
+    font-size:20px;
 
     letter-spacing:1px;
 
@@ -902,8 +902,12 @@ body.light-theme .catalog-sort-cancel{
     color:#b42318;
 
 }
+
 .banner-picture {
     display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
     width: calc(100% - 64px);
     margin: 24px 32px 12px;
 }
@@ -4047,4 +4051,90 @@ body.order-modal-open {
         margin-top: 6px;
     }
 
+}
+
+/* =========================================
+   PREVIA Subtle Gold Shimmer (Banner & Primary CTA)
+========================================= */
+
+.banner-picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+    background: linear-gradient(
+        115deg,
+        transparent 32%,
+        rgba(228, 194, 122, 0.14) 50%,
+        transparent 68%
+    );
+    transform: translateX(-120%);
+    animation: previaGoldShimmer 8s ease-in-out infinite;
+}
+
+.product-action-button:not(.secondary):not(:disabled):not(.in-cart),
+.cart-add-button:not(.in-cart) {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-action-button:not(.secondary):not(:disabled):not(.in-cart)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(245, 217, 165, 0.22) 50%,
+        transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: previaGoldShimmer 6.5s ease-in-out infinite;
+}
+
+/* Для кнопок в сетке — тише и реже, чтобы не рябило */
+.cart-add-button:not(.in-cart)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+    background: linear-gradient(
+        115deg,
+        transparent 32%,
+        rgba(245, 217, 165, 0.14) 50%,
+        transparent 68%
+    );
+    transform: translateX(-120%);
+    animation: previaGoldShimmer 9.5s ease-in-out infinite;
+}
+
+/* Чуть мягче на светлой теме (при желании можно подкрутить прозрачность отдельно) */
+body.light-theme .banner-picture::after {
+    background: linear-gradient(
+        115deg,
+        transparent 32%,
+        rgba(245, 224, 178, 0.18) 50%,
+        transparent 68%
+    );
+}
+
+@keyframes previaGoldShimmer {
+    0%, 72% {
+        transform: translateX(-120%);
+    }
+    100% {
+        transform: translateX(120%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-picture::after,
+    .product-action-button::after,
+    .cart-add-button::after {
+        animation: none;
+    }
 }
