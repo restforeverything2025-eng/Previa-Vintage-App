@@ -33,10 +33,18 @@ h2{
 
     letter-spacing:2px;
 
-    color:#B6B845;
+    color:#F5EFE2;
 
     margin-bottom:25px;
 
+}
+
+.product-card h2{
+    color:#4A1C24;
+}
+
+body.light-theme h2{
+    color:#2B2320;
 }
 
 .subtitle{
@@ -45,16 +53,20 @@ h2{
 
     font-family:'Cinzel', serif;
 
-    font-size:18px;
+    font-size:26px;
 
     letter-spacing:1px;
 
-    color:#6d5b42;
+    color:#F5EFE2;
 
     margin-top:8px;
 
     margin-bottom:20px;
 
+}
+
+body.light-theme .subtitle{
+    color:#2B2320;
 }
 
 .categories{
@@ -922,7 +934,7 @@ body.light-theme .catalog-sort-cancel{
 
     letter-spacing:1.5px;
 
-    color:#B6B845;
+    color:#F5EFE2;
 
 }
 .product-price{
@@ -1072,7 +1084,7 @@ body.light-theme .catalog-sort-cancel{
 
     border:2px solid #c9a25b;
 
-    color:#B6B845;
+    color:#F5EFE2;
 
     font-family:'Cormorant Garamond', serif;
 
@@ -2699,6 +2711,40 @@ body:not(.light-theme) .daily-date{
     color:#770849;
 
     text-align:center;
+
+}
+
+.daily-text::before{
+
+    content:"Вінтажний факт дня";
+
+    display:block;
+
+    width:fit-content;
+
+    margin:0 auto 7px;
+
+    padding:0 10px 5px;
+
+    border-bottom:1px solid rgba(119, 8, 73, 0.3);
+
+    font-family:'Cormorant Garamond', serif; /* или твой выбранный шрифт */
+
+    font-size:11.5px;
+
+    font-weight:600;
+
+    letter-spacing:1.8px;
+
+    text-transform:uppercase;
+
+    opacity:0.92;
+
+}
+
+body:not(.light-theme) .daily-text::before{
+
+    border-bottom-color:rgba(199, 170, 106, 0.48);
 
 }
 
