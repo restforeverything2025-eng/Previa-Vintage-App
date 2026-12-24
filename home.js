@@ -26,7 +26,7 @@ function showHomeNewProducts() {
 
   const container = document.getElementById("home-new-products");
 
-  const latestProducts = Sorting.apply([...products].slice(-12).reverse());
+  const latestProducts = Sorting.apply(products.filter(p => p.status !== "sold").slice(-12).reverse());
 
   let html = `
         <h2 class="home-section-title">

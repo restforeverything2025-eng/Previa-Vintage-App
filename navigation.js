@@ -209,6 +209,7 @@ function renderScreenSnapshot(screen) {
             apparel: showApparel,
             decor: showDecor,
             sale: showSale,
+            archive: showArchive,
             new: showNewProducts
         };
         const renderer = categoryRenderers[screen.params.category];

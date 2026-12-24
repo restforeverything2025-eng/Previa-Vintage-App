@@ -90,7 +90,7 @@ function showJewelry(brand = "ALL", navigationMode = "auto") {
 
   const jewelry = Sorting.apply(products
     .filter((product) => {
-      if (product.category !== "Прикраси") {
+      if (product.category !== "Прикраси" || product.status === "sold") {
         return false;
       }
 
@@ -109,7 +109,7 @@ function showJewelry(brand = "ALL", navigationMode = "auto") {
   const brands = [
     ...new Set(
       products
-        .filter((product) => product.category === "Прикраси")
+        .filter((product) => product.category === "Прикраси" && product.status !== "sold")
         .map((product) => product.brand.trim()),
     ),
   ].sort((a, b) => a.localeCompare(b));
@@ -176,7 +176,7 @@ function showWatches(brand = "ALL", navigationMode = "auto") {
 
   const watches = Sorting.apply(products
     .filter((product) => {
-      if (product.category !== "Годинники") {
+      if (product.category !== "Годинники" || product.status === "sold") {
         return false;
       }
 
@@ -191,7 +191,7 @@ function showWatches(brand = "ALL", navigationMode = "auto") {
   const brands = [
     ...new Set(
       products
-        .filter((product) => product.category === "Годинники")
+        .filter((product) => product.category === "Годинники" && product.status !== "sold")
         .map((product) => product.brand.trim()),
     ),
   ].sort((a, b) => a.localeCompare(b));
@@ -265,7 +265,7 @@ function showBags(brand = "ALL", navigationMode = "auto") {
 
   const bags = Sorting.apply(products
     .filter((product) => {
-      if (product.category !== "Сумки") {
+      if (product.category !== "Сумки" || product.status === "sold") {
         return false;
       }
 
@@ -280,7 +280,7 @@ function showBags(brand = "ALL", navigationMode = "auto") {
   const brands = [
     ...new Set(
       products
-        .filter((product) => product.category === "Сумки")
+        .filter((product) => product.category === "Сумки" && product.status !== "sold")
         .map((product) => product.brand.trim()),
     ),
   ].sort((a, b) => a.localeCompare(b));
@@ -352,7 +352,7 @@ function showGlasses(brand = "ALL", navigationMode = "auto") {
 
   const glasses = Sorting.apply(products
     .filter((product) => {
-      if (product.category !== "Окуляри") {
+      if (product.category !== "Окуляри" || product.status === "sold") {
         return false;
       }
 
@@ -367,7 +367,7 @@ function showGlasses(brand = "ALL", navigationMode = "auto") {
   const brands = [
     ...new Set(
       products
-        .filter((product) => product.category === "Окуляри")
+        .filter((product) => product.category === "Окуляри" && product.status !== "sold")
         .map((product) => product.brand.trim()),
     ),
   ].sort((a, b) => a.localeCompare(b));
@@ -439,7 +439,7 @@ function showApparel(brand = "ALL", navigationMode = "auto") {
 
   const apparel = Sorting.apply(products
     .filter((product) => {
-      if (product.category !== "Одяг") {
+      if (product.category !== "Одяг" || product.status === "sold") {
         return false;
       }
 
@@ -454,7 +454,7 @@ function showApparel(brand = "ALL", navigationMode = "auto") {
   const brands = [
     ...new Set(
       products
-        .filter((product) => product.category === "Одяг")
+        .filter((product) => product.category === "Одяг" && product.status !== "sold")
         .map((product) => product.brand.trim()),
     ),
   ].sort((a, b) => a.localeCompare(b));
@@ -526,7 +526,7 @@ function showDecor(brand = "ALL", navigationMode = "auto") {
 
   const decor = Sorting.apply(products
     .filter((product) => {
-      if (product.category !== "Декор") {
+      if (product.category !== "Декор" || product.status === "sold") {
         return false;
       }
 
@@ -541,7 +541,7 @@ function showDecor(brand = "ALL", navigationMode = "auto") {
   const brands = [
     ...new Set(
       products
-        .filter((product) => product.category === "Декор")
+        .filter((product) => product.category === "Декор" && product.status !== "sold")
         .map((product) => product.brand.trim()),
     ),
   ].sort((a, b) => a.localeCompare(b));
@@ -610,7 +610,9 @@ function showSale(navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const saleProducts = products.filter((product) => product.sale === true);
+  const saleProducts = products.filter(
+    (product) => product.sale === true && product.status !== "sold",
+  );
 
   let html = `
         <div class="top-actions">
@@ -632,6 +634,49 @@ function showSale(navigationMode = "auto") {
   content.innerHTML = html;
 }
 
+function showArchive(navigationMode = "auto") {
+  beginListScreen(
+    { type: "category", params: { category: "archive" } },
+    navigationMode,
+  );
+  currentView = "category";
+  currentCategory = showArchive;
+
+  document.getElementById("home-new-products").innerHTML = "";
+
+  if (navigationMode !== "restore") scrollToCatalog();
+
+  document.getElementById("search-container").style.display = "none";
+  document.getElementById("categories").style.display = "none";
+
+  const content = document.getElementById("content");
+
+  const archivedProducts = products
+    .filter((product) => product.status === "sold")
+    .reverse();
+
+  let html = `
+        <div class="archive-view">
+            <div class="top-actions"></div>
+
+            <h2>ARCHIVE</h2>
+            <p class="archive-subtitle">Знайшли своїх власників</p>
+
+            <div class="products-grid">
+    `;
+
+  archivedProducts.forEach((product) => {
+    html += renderProductCard(product);
+  });
+
+  html += `
+            </div>
+        </div>
+    `;
+
+  content.innerHTML = html;
+}
+
 function showNewProducts(navigationMode = "auto") {
   beginListScreen(
     { type: "category", params: { category: "new" } },
@@ -646,7 +691,7 @@ function showNewProducts(navigationMode = "auto") {
   const content = document.getElementById("content");
 
   const newProducts = Sorting.apply(products
-    .filter((product) => isNewProduct(product))
+    .filter((product) => isNewProduct(product) && product.status !== "sold")
     .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)));
 
   let html = `

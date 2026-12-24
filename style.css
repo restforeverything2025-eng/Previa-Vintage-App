@@ -4138,3 +4138,32 @@ body.light-theme .banner-picture::after {
         animation: none;
     }
 }
+
+/* =========================================
+   PREVIA Archive
+========================================= */
+
+.archive-subtitle {
+    margin: -14px auto 24px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    letter-spacing: 0.6px;
+    color: rgba(245, 239, 226, 0.72);
+}
+
+body.light-theme .archive-subtitle {
+    color: rgba(74, 28, 36, 0.72);
+}
+
+.archive-view .card img {
+    filter: saturate(0.6) brightness(0.92);
+    transition: filter 0.25s ease;
+}
+
+@media (hover: hover) {
+    .archive-view .card:hover img {
+        filter: saturate(1);
+    }
+}
