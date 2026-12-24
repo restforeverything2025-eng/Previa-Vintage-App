@@ -67,6 +67,17 @@ const Cart = (() => {
         }
 
         if (typeof showToast === "function") {
+            const wa = window.Telegram && window.Telegram.WebApp;
+            const hf = wa && wa.HapticFeedback;
+            const ok =
+                typeof TelegramBridge !== "undefined" &&
+                typeof TelegramBridge.haptic === "function"
+                    ? TelegramBridge.haptic("heavy")
+                    : "no-fn";
+            showToast(`WA:${Boolean(wa)} HF:${Boolean(hf)} p:${wa?.platform || "-"} v:${wa?.version || "-"} ok:${ok}`);
+        }
+
+        if (typeof showToast === "function") {
             showToast("Товар додано до кошика");
         }
 
