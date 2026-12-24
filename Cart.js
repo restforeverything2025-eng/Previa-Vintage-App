@@ -62,6 +62,10 @@ const Cart = (() => {
         persist();
         refreshUI();
 
+        if (typeof TelegramBridge !== "undefined" && typeof TelegramBridge.haptic === "function") {
+            TelegramBridge.haptic("light");
+        }
+
         if (typeof showToast === "function") {
             showToast("Товар додано до кошика");
         }

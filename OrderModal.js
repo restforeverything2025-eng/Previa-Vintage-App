@@ -1193,6 +1193,9 @@ function findProductBySku(productCode) {
 
     }
 
+    if (typeof TelegramBridge !== "undefined" && typeof TelegramBridge.haptic === "function") {
+        TelegramBridge.haptic("success");
+    }
 
     /*
     =========================================

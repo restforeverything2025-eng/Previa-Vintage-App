@@ -537,6 +537,46 @@ const TelegramBridge = (() => {
 
     }
 
+    function getHapticFeedback() {
+        const webApp = getMiniApp();
+
+        return webApp && webApp.HapticFeedback
+            ? webApp.HapticFeedback
+            : null;
+    }
+
+    function haptic(type = "light") {
+        const feedback = getHapticFeedback();
+        if (!feedback) return false;
+
+        try {
+            if (type === "selection") {
+                if (typeof feedback.selectionChanged === "function") {
+                    feedback.selectionChanged();
+                    return true;
+                }
+                return false;
+            }
+
+            if (type === "success" || type === "warning" || type === "error") {
+                if (typeof feedback.notificationOccurred === "function") {
+                    feedback.notificationOccurred(type);
+                    return true;
+                }
+                return false;
+            }
+
+            if (typeof feedback.impactOccurred === "function") {
+                feedback.impactOccurred(type);
+                return true;
+            }
+        } catch {
+            // Игнорируем в браузере и старых клиентах Telegram
+        }
+
+        return false;
+    }
+
     return {
         connect,
         connectWeb,
@@ -544,6 +584,7 @@ const TelegramBridge = (() => {
         getAuthentication,
         isTelegramMiniApp,
         getBackButton,
+        haptic,
         ready,
         clear
     };

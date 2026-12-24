@@ -295,6 +295,10 @@ function switchLightboxImage(step) {
   clearTransitionClasses(image);
   image.classList.add(outClass);
 
+  if (typeof TelegramBridge !== "undefined" && typeof TelegramBridge.haptic === "function") {
+      TelegramBridge.haptic("selection");
+  }
+
   Promise.all([wait(LIGHTBOX_FADE_MS), preloadImage(targetSrc)]).then(() => {
     revealLightboxImage(image, targetSrc, token, inClass);
   });
