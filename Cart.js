@@ -63,7 +63,7 @@ const Cart = (() => {
         refreshUI();
 
         if (typeof TelegramBridge !== "undefined" && typeof TelegramBridge.haptic === "function") {
-            TelegramBridge.haptic("light");
+            TelegramBridge.haptic("heavy");
         }
 
         if (typeof showToast === "function") {
