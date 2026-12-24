@@ -26,3 +26,6 @@ const Toast = {
 
 };
 
+function showToast(message, duration = 2200) {
+    Toast.show(message, duration);
+}

@@ -5,7 +5,7 @@
 ========================================= */
 
 const CART_STORAGE_KEY = "previa_cart_v1";
-const CART_MAX_ITEMS = 3;
+const CART_MAX_ITEMS = 5;
 
 const Cart = (() => {
     let itemIds = load();
@@ -53,7 +53,7 @@ const Cart = (() => {
 
         if (itemIds.length >= CART_MAX_ITEMS) {
             if (typeof showToast === "function") {
-                showToast(`У кошику максимум ${CART_MAX_ITEMS} товари`);
+                showToast(`У кошику максимум ${CART_MAX_ITEMS} товарів`);
             }
             return false;
         }
@@ -63,17 +63,12 @@ const Cart = (() => {
         refreshUI();
 
         if (typeof TelegramBridge !== "undefined" && typeof TelegramBridge.haptic === "function") {
-            TelegramBridge.haptic("heavy");
+            TelegramBridge.haptic("medium");
         }
 
-        const wa = window.Telegram && window.Telegram.WebApp;
-        const hf = wa && wa.HapticFeedback;
-        const ok =
-            typeof TelegramBridge !== "undefined" &&
-            typeof TelegramBridge.haptic === "function"
-                ? TelegramBridge.haptic("heavy")
-                : "no-fn";
-        alert(`WA:${Boolean(wa)} HF:${Boolean(hf)} p:${wa?.platform || "-"} v:${wa?.version || "-"} ok:${ok}`);
+        if (typeof showToast === "function") {
+            showToast("Товар додано до кошика");
+        }
 
         return true;
     }
