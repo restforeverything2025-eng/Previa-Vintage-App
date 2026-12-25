@@ -47,6 +47,10 @@ body.light-theme h2{
     color:#2B2320;
 }
 
+#cart-title {
+    color: #2B2320;
+}
+
 .subtitle{
 
     text-align:center;
@@ -2555,7 +2559,7 @@ body.light-theme .links-pages a {
 
 body.light-theme{
 
-    background:#fff2d6;
+    background:#e2e0e0;
 
     color:#2a2723;
 

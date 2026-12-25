@@ -320,9 +320,9 @@ const Cart = (() => {
             .cart-empty {
                 text-align: center;
                 padding: 45px 10px;
-                color: #6d5b42;
+                color: #2B2320;
                 font-family: 'Cormorant Garamond', serif;
-                font-size: 21px;
+                font-size: 26px;
             }
 
             .cart-item {
