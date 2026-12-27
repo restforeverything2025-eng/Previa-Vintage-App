@@ -134,11 +134,7 @@ body.light-theme .subtitle{
 
     border-radius:26px;
 
-    background:linear-gradient(
-    145deg,
-    #4D0C16,
-    #630000
-);
+    background: #41020C;
 
     border:1px solid #F5EFE2;
 
@@ -647,7 +643,7 @@ button:hover{
     padding:0;
     border:1px solid rgba(220,190,130,.72);
     border-radius:50%;
-    background:#54252a;
+    background:#41020C;
     color:#f4ead6;
     box-shadow:0 3px 10px rgba(0,0,0,.18);
     cursor:pointer;
@@ -1327,7 +1323,7 @@ img{
 
     border-radius:10px;
 
-    background:#630000;
+    background:#41020C;
 
     color:#F5EFE2;
 
@@ -2647,11 +2643,7 @@ body.light-theme .product-card p{
 
 body.light-theme .categories .card{
 
-    background:linear-gradient(
-        145deg,
-        #4D0C16,
-        #630000
-    );
+    background: #41020C;
 
 }
 
@@ -3421,10 +3413,10 @@ body.order-modal-open {
     height: 42px;
     margin-right: 10px;
     padding: 0;
-    border: 1px solid #b89c52;
+    border: 1px solid #F5EFE2;
     border-radius: 9px;
     background: #242321;
-    color: #B6B845;
+    color: #F5EFE2;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3460,6 +3452,31 @@ body.order-modal-open {
     font-weight: 700;
     line-height: 1;
     box-sizing: border-box;
+}
+
+/* Увеличенная корзина для ноутбуков и ПК */
+@media (min-width: 1024px) {
+    .cart-nav-button {
+        flex: 0 0 54px;
+        width: 54px;
+        min-width: 54px;
+        max-width: 54px;
+        height: 54px;
+        border-radius: 12px;
+    }
+
+    #cart-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .cart-count {
+        top: -7px;
+        right: -7px;
+        min-width: 22px;
+        height: 22px;
+        font-size: 12px;
+    }
 }
 
 .cart-total-row {
@@ -4198,4 +4215,12 @@ body.light-theme .archive-subtitle {
     .archive-view .card:hover img {
         filter: saturate(1);
     }
+}
+
+.card-price-uah {
+    margin: -8px 0 8px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    letter-spacing: 0.2px;
 }

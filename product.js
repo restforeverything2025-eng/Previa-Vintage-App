@@ -148,6 +148,18 @@ function formatPriceUAH(product) {
     за курсом ${exchangeRate.source}`;
 }
 
+function formatPriceUAHShort(product) {
+    if (product.currency !== "EUR") {
+        return "";
+    }
+
+    const price = Math.round(
+        product.price * exchangeRate.eurToUah
+    );
+
+    return `≈ ₴ ${price.toLocaleString("uk-UA")}`;
+}
+
 function getStatus(status) {
 
     switch(status) {

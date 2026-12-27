@@ -104,6 +104,11 @@ function renderProductCard(
                   `
             }
 
+            ${product.currency === "EUR"
+                ? `<p class="card-price-uah">${formatPriceUAHShort(product)}</p>`
+                : ""
+            }
+
             ${showStatus
                 ? `<p data-product-status="${product.id}">${getStatus(product.status)}</p>`
                 : ""

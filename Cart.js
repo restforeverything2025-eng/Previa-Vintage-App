@@ -406,7 +406,7 @@ const Cart = (() => {
                 padding: 0 10px;
                 border: 1px solid #b89c52;
                 border-radius: 7px;
-                background: #630000;
+                background: #41020C;
                 color: #fff;
                 font-family: 'Cormorant Garamond', serif;
                 font-size: 14px;
@@ -419,7 +419,7 @@ const Cart = (() => {
             .cart-add-button.in-cart,
             .telegram-button.product-action-button.in-cart {
                 background: #f2eee5;
-                color: #630000;
+                color: #41020C;
                 border-color: #b89c52;
                 cursor: default;
             }
