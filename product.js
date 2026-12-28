@@ -394,6 +394,23 @@ function showProduct(productId, source = null, navigationOptions = {}) {
         });
     }
 
+    const relatedRow = content.querySelector(".related-products-row");
+    if (relatedRow) {
+        relatedRow.addEventListener(
+            "wheel",
+            (event) => {
+                if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+                    event.preventDefault();
+                    relatedRow.scrollBy({
+                        left: event.deltaY * 4,
+                        behavior: "auto",
+                    });
+                }
+            },
+            { passive: false },
+        );
+    }
+
     if (!navigationOptions.restore) {
         content.scrollIntoView({
             behavior: "smooth",

@@ -13,9 +13,7 @@ Status: Development
 function getRelatedProducts(currentProduct) {
 
     const availableProducts = products.filter(product =>
-
-        product.id !== currentProduct.id
-
+        product.id !== currentProduct.id && product.status !== "sold"
     );
 
     const shuffledProducts = [...availableProducts];

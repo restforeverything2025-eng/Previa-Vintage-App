@@ -46,7 +46,7 @@ const Config = {
    Related Products
 ========================================= */
 
-const RELATED_PRODUCTS_COUNT = 9;
+const RELATED_PRODUCTS_COUNT = 20;
 
 /* =========================================
    Core Order Integration Modules

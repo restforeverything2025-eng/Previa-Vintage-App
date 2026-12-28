@@ -128,6 +128,29 @@ function showHomeNewProducts() {
   container.innerHTML = html;
 }
 
+function initializeCategoriesWheelScroll() {
+  const categories = document.getElementById("categories");
+  if (!categories || categories.dataset.scrollBound) return;
+
+  categories.dataset.scrollBound = "true";
+  categories.addEventListener(
+    "wheel",
+    (event) => {
+      const canScrollX = categories.scrollWidth > categories.clientWidth + 1;
+      if (!canScrollX) return;
+
+      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        event.preventDefault();
+        categories.scrollBy({
+          left: event.deltaY * 4,
+          behavior: "auto",
+        });
+      }
+    },
+    { passive: false },
+  );
+}
+
 function goHome(options = {}) {
   if (options.restore) {
     currentScreen = cloneScreen(options.screen || {
@@ -168,6 +191,8 @@ function initializeHome() {
   updateCounters();
 
   showHomeNewProducts();
+
+  initializeCategoriesWheelScroll();
 }
 
 function showAbout() {
