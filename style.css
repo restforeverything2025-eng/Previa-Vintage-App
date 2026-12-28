@@ -2571,7 +2571,7 @@ body.light-theme .theme-toggle{
 
     background:#f3efe7;
 
-    color:#630000;
+    color:#41020C;
 
 }
 
@@ -2673,7 +2673,7 @@ body.light-theme .footer{
 
     font-family:'Cormorant Garamond', serif;
 
-    font-size:16px;
+    font-size:18px;
 
     line-height:1.25;
 
@@ -2693,7 +2693,7 @@ body.light-theme .footer{
 
     min-width:52px;
 
-    color:#770849;
+    color:#41020C;
 
     line-height:1;
 
@@ -2711,7 +2711,7 @@ body.light-theme .footer{
 
     margin-top:4px;
 
-    font-size:13px;
+    font-size:16px;
 
     font-weight:500;
 
@@ -2731,7 +2731,7 @@ body:not(.light-theme) .daily-date{
 
     min-width:0;
 
-    color:#770849;
+    color:#2B2320;
 
     text-align:center;
 
@@ -4223,4 +4223,18 @@ body.light-theme .archive-subtitle {
     font-size: 13px;
     color: #777;
     letter-spacing: 0.2px;
+}
+
+/* Результаты поиска: тёмная тема */
+body:not(.light-theme) #search-message,
+body:not(.light-theme) .search-product-name,
+body:not(.light-theme) #search-results > p {
+    color: #F5EFE2;
+}
+
+/* Результаты поиска: светлая тема */
+body.light-theme #search-message,
+body.light-theme .search-product-name,
+body.light-theme #search-results > p {
+    color: #2B2320;
 }
