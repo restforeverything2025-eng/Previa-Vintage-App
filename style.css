@@ -1,3 +1,11 @@
+@font-face {
+    font-family: "TAN Pearl";
+    src: url("fonts/tan-pearl.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 body{
 
     margin:0;
@@ -134,7 +142,7 @@ body.light-theme .subtitle{
 .categories .card {
     position: relative;
     width: auto;
-    min-width: 78px;
+    min-width: 92px;
     height: auto;
     flex-shrink: 0;
     background: transparent;
@@ -162,8 +170,8 @@ body.light-theme .subtitle{
 
 /* Круглый контейнер с заделом под фото или SVG */
 .category-circle {
-    width: 78px;
-    height: 78px;
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
     background: radial-gradient(circle at 32% 28%, #5b0c1a 0%, #3a010b 100%);
     border: 1.5px solid rgba(212, 176, 106, 0.78);
@@ -182,11 +190,12 @@ body.light-theme .subtitle{
 
 /* Временная монограмма, пока нет картинок/SVG */
 .category-monogram {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
-    font-weight: 500;
+    font-family: "TAN Pearl", "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-weight: 400;
     color: #F5EFE2;
     line-height: 1;
+    transform: translateY(2px);
     letter-spacing: 0;
 }
 
@@ -222,17 +231,18 @@ body.light-theme .subtitle{
     }
 
     .categories .card {
-        min-width: 68px;
+        min-width: 78px; /* было 68px */
         gap: 7px;
     }
 
     .category-circle {
-        width: 68px;
-        height: 68px;
+        width: 78px;  /* было 68px */
+        height: 78px; /* было 68px */
     }
 
     .category-monogram {
-        font-size: 21px;
+        font-size: 24px; /* было 21px */
+        transform: translateY(3px);
     }
 
     .category-circle svg {
