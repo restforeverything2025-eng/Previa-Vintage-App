@@ -7,18 +7,18 @@ Status: Development
 */
 
 function updateCounters() {
-  document.getElementById("watches-count").innerHTML = `
-    <div class="category-title">WATCHES</div>
-    `;
+  const titles = {
+    "watches-count": "WATCHES",
+    "jewelry-count": "JEWELRY",
+    "new-count": "NEW",
+  };
 
-  document.getElementById("jewelry-count").innerHTML = `
-    <div class="category-title">JEWELRY</div>
-    `;
-
-  document.getElementById("new-count").innerHTML = `
-
-    <div class="category-title">NEW</div>
-`;
+  Object.entries(titles).forEach(([id, label]) => {
+    const titleEl = document.querySelector(`#${id} .category-title`);
+    if (titleEl) {
+      titleEl.textContent = label;
+    }
+  });
 }
 
 function showHomeNewProducts() {
@@ -128,11 +128,21 @@ function showHomeNewProducts() {
   container.innerHTML = html;
 }
 
+function updateCategoriesScrollFade() {
+  const categories = document.getElementById("categories");
+  if (!categories) return;
+
+  const maxScroll = categories.scrollWidth - categories.clientWidth;
+  categories.classList.toggle("fade-left", categories.scrollLeft > 4);
+  categories.classList.toggle("fade-right", maxScroll > 4 && categories.scrollLeft < maxScroll - 4);
+}
+
 function initializeCategoriesWheelScroll() {
   const categories = document.getElementById("categories");
   if (!categories || categories.dataset.scrollBound) return;
 
   categories.dataset.scrollBound = "true";
+
   categories.addEventListener(
     "wheel",
     (event) => {
@@ -149,6 +159,12 @@ function initializeCategoriesWheelScroll() {
     },
     { passive: false },
   );
+
+  categories.addEventListener("scroll", updateCategoriesScrollFade, { passive: true });
+  window.addEventListener("resize", updateCategoriesScrollFade);
+
+  // Первичный расчёт после отрисовки
+  requestAnimationFrame(updateCategoriesScrollFade);
 }
 
 function goHome(options = {}) {

@@ -73,108 +73,140 @@ body.light-theme .subtitle{
     color:#2B2320;
 }
 
-.categories{
+.categories {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 12px 16px 18px;
+    margin-top: 16px;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
 
-    display:flex;
-
-    gap:18px;
-
-    overflow-x:auto;
-
-    overflow-y:hidden;
-
-    padding:10px 15px 20px;
-
-    margin-top:20px;
-
-    scroll-behavior:smooth;
-
-}
-@media (hover: hover) and (pointer: fine){
-
-    .categories::-webkit-scrollbar{
-
-        height:8px;
-
-    }
-
-    .categories::-webkit-scrollbar-track{
-
-        background:transparent;
-
-    }
-
-    .categories::-webkit-scrollbar-thumb{
-
-        background:rgba(99,0,0,.55);
-
-        border-radius:20px;
-
-    }
-
-    .categories::-webkit-scrollbar-thumb:hover{
-
-        background:rgba(99,0,0,.75);
-
-    }
-
+    /* Переменные для плавного затухания краёв */
+    --fade-left: #000;
+    --fade-right: #000;
+    -webkit-mask-image: linear-gradient(
+        to right,
+        var(--fade-left) 0%,
+        #000 32px,
+        #000 calc(100% - 32px),
+        var(--fade-right) 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        var(--fade-left) 0%,
+        #000 32px,
+        #000 calc(100% - 32px),
+        var(--fade-right) 100%
+    );
 }
 
-.categories .card{
-
-    position:relative;
-
-    min-width:120px;
-
-    width:120px;
-
-    height:120px;
-
-    flex-shrink:0;
-
-    border-radius:26px;
-
-    background: #41020C;
-
-    border:1px solid #F5EFE2;
-
-    box-shadow:
-        0 6px 12px rgba(0,0,0,0.15);
-
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:center;
-
-    align-items:center;
-
-    padding:0;
-
-}
-.categories .card::before{
-
-    content:"";
-
-    position:absolute;
-
-    top:8px;
-
-    left:8px;
-
-    right:8px;
-
-    bottom:8px;
-
-    border-radius:20px;
-
-    border:1px solid rgba(212,176,106,0.35);
-
-    pointer-events:none;
-
+.categories.fade-left {
+    --fade-left: transparent;
 }
 
-/* Безопасное центрирование категорий: по центру, когда помещаются, и от левого края при переполнении */
+.categories.fade-right {
+    --fade-right: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .categories::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .categories::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .categories::-webkit-scrollbar-thumb {
+        background: rgba(99, 0, 0, 0.55);
+        border-radius: 20px;
+    }
+
+    .categories::-webkit-scrollbar-thumb:hover {
+        background: rgba(99, 0, 0, 0.75);
+    }
+}
+
+/* Сама карточка теперь прозрачная обёртка: круг сверху + текст снизу */
+.categories .card {
+    position: relative;
+    width: auto;
+    min-width: 78px;
+    height: auto;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    scroll-snap-align: start;
+    cursor: pointer;
+    transition: transform 0.16s ease;
+}
+
+.categories .card:active {
+    transform: scale(0.95);
+}
+
+/* Внутреннюю золотую рамку убрали */
+.categories .card::before {
+    display: none;
+}
+
+/* Круглый контейнер с заделом под фото или SVG */
+.category-circle {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #5b0c1a 0%, #3a010b 100%);
+    border: 1.5px solid rgba(212, 176, 106, 0.78);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* чтобы будущая картинка аккуратно обрезалась по кругу */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.categories .card:hover .category-circle {
+    border-color: #D4B06A;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36);
+}
+
+/* Временная монограмма, пока нет картинок/SVG */
+.category-monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: #F5EFE2;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+/* Задел на будущее: фото внутри круга */
+.category-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Задел на будущее: SVG-иконка внутри круга */
+.category-circle svg {
+    width: 34px;
+    height: 34px;
+    color: #F5EFE2;
+    flex-shrink: 0;
+}
+
+/* Безопасное центрирование, когда все категории помещаются в экран */
 .categories .card:first-child {
     margin-left: auto;
 }
@@ -184,20 +216,28 @@ body.light-theme .subtitle{
 }
 
 @media (max-width: 480px) {
-    .categories .card {
-        min-width: 96px;    /* Чуть свободнее, чем 92px */
-        width: 96px;
-        height: 96px;
-        padding: 10px;
+    .categories {
+        gap: 12px;
+        padding: 10px 14px 16px;
     }
 
-    /* Уменьшаем шрифт и разрядку для любого текста внутри круга */
-    .categories .card,
-    .categories .card * {
-        font-size: 16px !important;      /* Оптимально для заглавных букв в круге 96px */
-        letter-spacing: 1px !important;  /* Сжимаем расстояние между буквами, чтобы слова не вылезали */
-        line-height: 1.2 !important;
-        max-width: 100%;
+    .categories .card {
+        min-width: 68px;
+        gap: 7px;
+    }
+
+    .category-circle {
+        width: 68px;
+        height: 68px;
+    }
+
+    .category-monogram {
+        font-size: 21px;
+    }
+
+    .category-circle svg {
+        width: 28px;
+        height: 28px;
     }
 }
 
@@ -937,18 +977,14 @@ body.light-theme .catalog-sort-cancel{
     line-height:1;
 
 }
-.category-title{
-
-    font-family:'Cormorant Garamond', serif;
-
-    font-size:17px;
-
-    font-weight:600;
-
-    letter-spacing:1.5px;
-
-    color:#F5EFE2;
-
+.category-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: #F5EFE2;
+    text-align: center;
+    white-space: nowrap;
 }
 .product-price{
 
@@ -2657,10 +2693,18 @@ body.light-theme .product-card p{
 
 }
 
-body.light-theme .categories .card{
+body.light-theme .categories .card {
+    background: transparent;
+}
 
-    background: #41020C;
+body.light-theme .category-circle {
+    background: radial-gradient(circle at 32% 28%, #5b0c1a 0%, #3a010b 100%);
+    border-color: rgba(65, 2, 12, 0.35);
+    box-shadow: 0 5px 12px rgba(43, 35, 32, 0.16);
+}
 
+body.light-theme .category-title {
+    color: #2B2320;
 }
 
 body.light-theme .footer{
