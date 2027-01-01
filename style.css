@@ -78,6 +78,7 @@ body.light-theme h2{
 }
 
 body.light-theme .subtitle{
+    font-weight: 600;
     color:#2B2320;
 }
 
@@ -2847,7 +2848,31 @@ body:not(.light-theme) .daily-text{
     color:#F5EFE2;
 
 }
+@media (max-width: 600px) {
+    .daily-info {
+        gap: 10px;
+        line-height: 1.3;
+    }
 
+    .daily-day {
+        font-size: 18px;
+    }
+
+    .daily-month {
+        font-size: 12px;
+        margin-top: 2px;
+    }
+
+    .daily-text {
+        font-size: 14px; /* или 13px, если хочешь ещё компактнее */
+    }
+
+    .daily-text::before {
+        font-size: 10px;
+        letter-spacing: 1.2px;
+        margin-bottom: 5px;
+    }
+}
 /* ============================================================
    PREVIA ORDER MODAL
    ============================================================ */
