@@ -21,12 +21,45 @@ function updateCounters() {
   });
 }
 
+function getHomeMixedProducts(list, limit = 12) {
+  // Берём только товары в наличии, сначала самые свежие
+  const available = list.filter((p) => p.status !== "sold").reverse();
+
+  // Раскладываем по «корзинам» категорий
+  const buckets = new Map();
+  available.forEach((product) => {
+    const key = String(product.category || "OTHER").trim();
+    if (!buckets.has(key)) {
+      buckets.set(key, []);
+    }
+    buckets.get(key).push(product);
+  });
+
+  // По очереди берём по 1 товару из каждой категории, пока не наберём 12
+  const result = [];
+  let added = true;
+
+  while (result.length < limit && added) {
+    added = false;
+    buckets.forEach((items) => {
+      if (result.length < limit && items.length > 0) {
+        result.push(items.shift());
+        added = true;
+      }
+    });
+  }
+
+  return result;
+}
+
 function showHomeNewProducts() {
   currentCategory = goHome;
 
   const container = document.getElementById("home-new-products");
 
-  const latestProducts = Sorting.apply(products.filter(p => p.status !== "sold").slice(-12).reverse());
+  const latestProducts = Sorting.apply(
+    getHomeMixedProducts(products, 12)
+  );
 
   let html = `
         <h2 class="home-section-title">
