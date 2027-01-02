@@ -21,35 +21,35 @@ function updateCounters() {
   });
 }
 
-function getHomeMixedProducts(list, limit = 12) {
-  // Берём только товары в наличии, сначала самые свежие
+function getHomeProducts(list, limit = 12) {
   const available = list.filter((p) => p.status !== "sold").reverse();
 
-  // Раскладываем по «корзинам» категорий
+  // 1. Ручной выбор: отмеченные галочкой featuredHome
+  const featured = available.filter((p) => p.featuredHome === true);
+  const selectedIds = new Set(featured.map((p) => p.id));
+
+  // 2. Автомикс для оставшихся мест (по 1 из каждой категории по кругу)
+  const rest = available.filter((p) => !selectedIds.has(p.id));
   const buckets = new Map();
-  available.forEach((product) => {
+  rest.forEach((product) => {
     const key = String(product.category || "OTHER").trim();
-    if (!buckets.has(key)) {
-      buckets.set(key, []);
-    }
+    if (!buckets.has(key)) buckets.set(key, []);
     buckets.get(key).push(product);
   });
 
-  // По очереди берём по 1 товару из каждой категории, пока не наберём 12
-  const result = [];
+  const mixed = [];
   let added = true;
-
-  while (result.length < limit && added) {
+  while (featured.length + mixed.length < limit && added) {
     added = false;
     buckets.forEach((items) => {
-      if (result.length < limit && items.length > 0) {
-        result.push(items.shift());
+      if (featured.length + mixed.length < limit && items.length > 0) {
+        mixed.push(items.shift());
         added = true;
       }
     });
   }
 
-  return result;
+  return [...featured, ...mixed].slice(0, limit);
 }
 
 function showHomeNewProducts() {
@@ -57,9 +57,7 @@ function showHomeNewProducts() {
 
   const container = document.getElementById("home-new-products");
 
-  const latestProducts = Sorting.apply(
-    getHomeMixedProducts(products, 12)
-  );
+  const latestProducts = Sorting.apply(getHomeProducts(products, 12));
 
   let html = `
         <h2 class="home-section-title">
